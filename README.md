@@ -8,13 +8,14 @@ GhostKey is a lightweight, 100% offline native Rust desktop utility for Windows,
 - **Latest Release & Checksums:** https://github.com/apmlabsdev/GhostKey-app/releases/latest
 - **Privacy Notice:** https://legal.apmlabs.dev/ghostkey/privacy.html
 - **Terms of Use:** https://legal.apmlabs.dev/ghostkey/terms.html
-- **VirusTotal (Windows x64 v0.3.1):** [no detections](https://www.virustotal.com/gui/file/c927c97542420d41b25f631e816202df0ba8d0b47d96cae995d0dff40283b25b)
+- **VirusTotal (Windows x64 v0.4.0):** [no detections](https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3)
 
 ---
 
 ## Key Features
 - **On-Air Live IDE File Shield:** Turns on by itself for OBS, Zoom & Loom, and on Windows for Teams, Discord & Google Meet calls that use your microphone. Hides live secret values inline inside **VS Code, Cursor, Windsurf, VSCodium, JetBrains IDEs (IntelliJ, PyCharm, WebStorm, RustRover, Rider, GoLand, CLion, Android Studio), Visual Studio (2019/2022/2026), and Neovim** with **0 bytes modified on disk**. Companions install in 1 click directly from GhostKey Settings; the VS Code one is also on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=apmlabs.ghostkey).
 - **Native On-Air FOIA Veil & Capture Cloak (Windows):** Excludes GhostKey's own window from OS capture (`WDA_EXCLUDEFROMCAPTURE`), places a local FOIA veil over sensitive `.env` / API-key windows in browsers and non-IDE apps, and hard-blocks `Ctrl+Alt+V` raw restore while live.
+- **Safe Screen for Calls & Streams (Windows, experimental, off by default):** a window to share instead of your screen. It shows your main screen about a second late, after GhostKey has checked the text in the windows on it. Limits: main screen only, videos do not play in it, and it does not catch secrets in pictures, in apps that do not let their text be read, or passwords without a name next to them. In an editor with the add-on, only what the add-on hides is hidden, so keys in its terminal or chat panel stay visible.
 - **AI Round-Trip Redaction:** Passes raw keys straight through on `localhost` / dev tabs, auto-masks into `{{STRIPE_KEY_1}}` in AI chats & messaging apps, and restores original values locally in your editor via `Ctrl+Alt+V` (clipboard auto re-masks 450ms later).
 - **Verifiably Local-Only:** Zero networking crates, zero network DLLs, zero open ports, zero secrets written to disk. RAM vault auto-zeroizes on TTL expiry, screen lock/sleep, panic wipe, or exit.
 

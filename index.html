@@ -60,7 +60,7 @@
         "name": "GhostKey",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "softwareVersion": "0.3.1",
+        "softwareVersion": "0.4.0",
         "url": "https://ghostkey.apmlabs.dev/",
         "downloadUrl": "https://github.com/apmlabsdev/GhostKey-app/releases/latest",
         "description": "100% offline native Rust clipboard and screen-share secret shield that hides common API keys inside VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim while On-Air.",
@@ -201,6 +201,18 @@
           </div><div class="win-bot"><span>The file on your disk does not change.</span></div></div>
         </div>
 
+        <div class="pair" id="safe-screen">
+          <div>
+            <h3>You share your whole screen</h3>
+            <p>New in 0.4, on Windows: the safe screen. In Zoom, Meet, Discord or OBS, share the window named <b>GhostKey safe screen</b> instead of your screen. It shows your main screen about a second late, after GhostKey has checked the text in the windows on it.</p>
+            <p>It is experimental and off at first. In Settings, Experimental, turn on Cover any window that shows a secret, then the safe screen. It opens when you go On Air. Try it before a real call. Videos do not play in it, and it does not catch secrets in pictures, in apps that do not let their text be read, or passwords without a name next to them. In an editor with the add-on, only what the add-on hides is hidden, so keys in its terminal or chat panel stay visible.</p>
+          </div>
+          <div class="win"><div class="mail-chat">
+            <p><b>Your screen</b><code>STREAM_KEY=live_123456789_aB3dE5gH…</code></p>
+            <p><b>What the call sees</b>The last safe picture, without the key.</p>
+          </div><div class="win-bot"><span>This key is made up.</span></div></div>
+        </div>
+
         <div class="pair">
           <div>
             <h3>You paste into Slack or an AI chat</h3>
@@ -248,7 +260,7 @@
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         <div class="row" style="margin-top:14px">
           <button class="btn quiet small" type="button" data-copy="proof-code">Copy command</button>
-          <a href="https://www.virustotal.com/gui/file/c927c97542420d41b25f631e816202df0ba8d0b47d96cae995d0dff40283b25b" target="_blank" rel="noopener">VirusTotal scan of v0.3.1: no detections</a>
+          <a href="https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3" target="_blank" rel="noopener">VirusTotal scan of v0.4.0: no detections</a>
           <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>
         </div>
       </section>
@@ -267,7 +279,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
                 <ol>
                   <li><b>Download it only from our site or our <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">GitHub release page</a>.</b></li>
                   <li><b>Compare the checksum.</b> Run <code>Get-FileHash ghostkey-windows-x64.zip</code> in PowerShell. The result should match <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA256SUMS.txt</a> on the release page. This shows that you have the same file we published.</li>
-                  <li><b>Read the <a href="https://www.virustotal.com/gui/file/c927c97542420d41b25f631e816202df0ba8d0b47d96cae995d0dff40283b25b" target="_blank" rel="noopener">VirusTotal scan</a>.</b> It shows what many antivirus engines say about this exact file.</li>
+                  <li><b>Read the <a href="https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3" target="_blank" rel="noopener">VirusTotal scan</a>.</b> It shows what many antivirus engines say about this exact file.</li>
                 </ol>
                 <p>If the checksum is different, or Windows names a specific threat, do not open the file and <a href="mailto:support@apmlabs.dev">write to us</a>. If you are not sure, you can wait for the signed version. On a work computer, ask your IT team.</p>
               </div>
@@ -306,6 +318,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <tr><th scope="row">Turns on by itself</th><td data-l="Windows">OBS, Zoom, Loom, and calls in Teams, Discord or a browser that use your microphone</td><td data-l="macOS">OBS, Zoom, Loom, ScreenFlow, CleanShot X</td><td data-l="Linux">OBS</td></tr>
             <tr><th scope="row">Keyboard shortcuts in any app</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="no">Not yet</td><td data-l="Linux" class="no">Not yet</td></tr>
             <tr><th scope="row">Covers other windows, hides its own</th><td data-l="Windows" class="yes">Yes</td><td data-l="macOS" class="no">Not yet</td><td data-l="Linux" class="no">Not yet</td></tr>
+            <tr><th scope="row">Safe screen to share</th><td data-l="Windows">Experimental, off at first</td><td data-l="macOS" class="no">Not yet</td><td data-l="Linux" class="no">Not yet</td></tr>
           </tbody>
         </table></div>
         </details>
