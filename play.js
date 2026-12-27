@@ -1,4 +1,4 @@
-// Game loop, sound and score for play.html. Rounds come from play-rounds.js, drawings from play-art.js.
+// Game loop, sound and score for play.html. Rounds come from play-rounds.js and play-more.js, days from play-days.js, drawings from play-art.js.
 const $ = (id) => document.getElementById(id);
 const CHAT = ["looks good so far", "is it the second line?", "wait, go back", "I see it", "nice font", "can you zoom in?", "hmm", "that's fine, right?", "is that prod?", "this is being recorded btw", "my screen froze", "who else is seeing this", "love this", "should that be there?", "I'm sure it's nothing", "sorry, I was on mute", "it's the long one. or not", "HR has joined the call"];
 const PHEW = ["phew", "nobody saw that", "saw what?", "smooth", "that was close"], PANIC = ["screenshot taken", "it's in the recording", "already posted it", "legal wants a word", "bro 💀", "so... who rotates that?"];
@@ -9,16 +9,22 @@ let isHard = false, cast = [], els = [], foundCount, startedAt, flashAt, typed, 
 const query = new URLSearchParams(location.search), qc = query.get("c") ?? "", qs = query.get("s") ?? "", qh = query.get("h");
 const dare = /^[0-9a-z]{1,7}$/.test(qc) && parseInt(qc, 36) < 2 ** 32 && /^\d{1,5}$/.test(qs) && (qh === null || qh === "1") ? { seed: parseInt(qc, 36), score: +qs, hard: qh === "1" } : null;
 let seed, target; // the seed of this game, and the challenge that it answers
-// The daily challenge: the same 10 screens for everyone, new at midnight UTC. #1 was 22 December 2026.
+// The daily challenge: its days and themes are in play-days.js.
 // ponytail: the played mark is only in this browser, so clearing it gives a second try. Fine without a leaderboard.
-const today = () => Math.floor((Date.now() - Date.UTC(2026, 11, 22)) / 864e5) + 1;
+
 let daily = 0, dailyLog = null; // daily: the number of the challenge being played, 0 = a normal game
 try { dailyLog = JSON.parse(localStorage.spotTheLeakDaily ?? "null"); } catch { /* private mode */ }
 const days = (n) => n > 1 ? `, ${n} days in a row` : "";
 function drawDaily() {
-  const n = today(), done = dailyLog?.n === n, hours = Math.ceil((864e5 - Date.now() % 864e5) / 36e5);
-  $("daily").hidden = done; $("daily").textContent = `Daily challenge #${n}`;
-  $("dailyNote").textContent = done ? `Daily challenge #${n}: ${dailyLog.points} points${days(dailyLog.streak)}. A new one in ${hours} hour${hours === 1 ? "" : "s"}.` : "The daily challenge has the same 10 screens for everyone. One try a day.";
+  const n = today(), done = dailyLog?.n === n, theme = themeOf(n), min = Math.ceil((864e5 - Date.now() % 864e5) / 6e4), wait = `${Math.floor(min / 60)} h ${min % 60} min`;
+  // Days in a row that still count: the last one played was today or yesterday.
+  const row = dailyLog && dailyLog.n >= n - 1 ? dailyLog.streak : 0;
+  $("daily").hidden = done; $("dayNo").textContent = `Today's challenge #${n}`; $("dayName").textContent = theme.name; $("dayText").textContent = theme.text; $("dayIcon").textContent = theme.icon;
+  $("week").replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((wd) => {
+    const now = (new Date(Date.UTC(2026, 11, 21 + n)).getUTCDay() + 6) % 7, m = n - now + (wd + 6) % 7, d = document.createElement("span"), played = row && m <= dailyLog.n && m > dailyLog.n - row;
+    d.className = m === n ? "now" : ""; d.innerHTML = `${played ? "✓" : DAYS[wd].icon}<small>${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wd]}</small>`; d.title = `${DAYS[wd].name}${played ? ", played" : ""}`; return d;
+  }));
+  $("dailyNote").textContent = done ? `You scored ${dailyLog.points}${days(dailyLog.streak)}. Tomorrow: ${themeOf(n + 1).name}, in ${wait}.` : `${row ? `${row} day${row > 1 ? "s" : ""} in a row, keep it alive. ` : ""}Same 10 screens for everyone, one try. Ends in ${wait}.`;
 }
 
 let rounds, round, index, left, points, lives, streak, wrong, results, missed, playing = false, last = 0, chatAt, toastAt;
@@ -77,7 +83,7 @@ const paint = (html) => html.replace(/(<[^>]+>|&\w+;)|('[^']*')|(^#.*|\/\/ .*)|\
 const tiles = (next) => { if (mood === next) return; mood = next; $("tiles").innerHTML = cast.map((p, i) => `<div class="tile">${portrait(p, Array.isArray(next) ? next[i] : next)}<span>${p.name}</span></div>`).join(""); };
 
 function render(r) {
-  $("screen").className = `v-${r.view}`; $("screen").innerHTML = FRAMES[r.view](r); $("who").textContent = `${r.person.name} ${r.who}`;
+  $("screen").className = `v-${r.view}`; $("screen").innerHTML = FRAMES[r.view](r); $("who").textContent = r.story || `${r.person.name} ${r.who}`; $("who").classList.toggle("story", !!r.story);
   els = r.items.map((item, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = `u ${item.cls ?? ""}`; b.dataset.n = i + 1;
@@ -97,20 +103,39 @@ function popup() {
 }
 function banner(text) { $("banner")?.remove(); const b = document.createElement("div"); b.id = "banner"; b.textContent = text; $("share").append(b); setTimeout(() => b.remove(), 1500); }
 
+const cleanScreen = () => { $("share").querySelectorAll("#popup,#banner,.pointer,.dark,.spill").forEach((x) => x.remove()); $("share").classList.remove("gone", "lag", "drift"); };
+// Lights out: only a circle around the mouse, the finger or the focused item can be seen.
+let refreshAt = null, lit = false;
+const light = (x, y) => { const d = $("share").querySelector(".dark"), b = $("share").getBoundingClientRect(); if (d) { lit = true; d.style.setProperty("--x", `${x - b.left}px`); d.style.setProperty("--y", `${y - b.top}px`); } };
+$("share").addEventListener("pointermove", (e) => light(e.clientX, e.clientY));
+$("share").addEventListener("touchmove", (e) => light(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+$("share").addEventListener("focusin", (e) => { const b = e.target.getBoundingClientRect(); if (e.target.matches(":focus-visible")) light(b.left + b.width / 2, b.top + b.height / 2); });
+const cover = (cls, html = "") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; $("share").append(d); return d; };
+// Wrong hints from the chat. They always point at something that is not the leak.
+const lie = () => {
+  const starts = els.map((x) => x.innerText.replace(/\s+/g, " ").trim().slice(0, 22)), leaks = starts.filter((_, k) => round.items[k].kind === "leak");
+  const text = pickOne(starts.filter((t) => t.length > 3 && !leaks.includes(t))); return pickOne([`it's "${text}", trust me`, `"${text}"!! click it`, `100% sure it is "${text}"`]);
+};
+
 function play(i) {
   index = i; round = rounds[i]; left = round.seconds; wrong = 0; last = 0; foundCount = 0; flashAt = null; typed = null; nextTick = 3; pointerAt = 0;
-  $("popup")?.remove(); $("banner")?.remove(); $("share").querySelector(".pointer")?.remove(); $("share").classList.remove("gone", "lag");
+  cleanScreen(); refreshAt = null;
   render(round); hud(); tiles("calm");
   $("lvl").textContent = `Screen ${i + 1} of ${rounds.length}`; $("next").hidden = true; $("clear").hidden = false; $("chat").replaceChildren();
   chat("Call", `${i + 4} people are watching`);
   say(round.count === 2 ? "Last one. Find BOTH leaks." : "Find the leak", round.count === 2 ? "There are two of them here." : "Or say that nothing leaked, if you are sure.");
-  if (!round.scroll && [...$("screen").querySelectorAll(".lines,.page,.talk,.panel,.rows")].some((x) => x.scrollHeight > x.clientHeight + 12)) say(round.count === 2 ? "Find BOTH leaks" : "Find the leak", "This screen scrolls. There is more below.");
-  chatAt = some(CHAT, 3).map((text, k) => [round.seconds * (.78 - k * .24), text]);
+  if (!round.scroll && [...$("screen").querySelectorAll(".lines,.page,.talk,.panel,.rows,.cards,.objs,.list")].some((x) => x.scrollHeight > x.clientHeight + 12)) say(round.count === 2 ? "Find BOTH leaks" : "Find the leak", "This screen scrolls. There is more below.");
+  chatAt = (round.twist === "lies" ? [lie(), lie(), lie()] : some(CHAT, 3)).map((text, k) => [round.seconds * (.78 - k * .24), text]);
   toastAt = round.seconds * (.88 - Math.random() * .2); $("screen").querySelectorAll('[data-at="toast"] .u').forEach((x) => x.classList.add("away"));
   if (round.twist === "flash") flashAt = round.seconds * .5;
   if (round.twist === "type") { typed = 0; els.forEach((x) => x.classList.add("wait")); banner(`${round.person.name} is typing...`); }
-  if (round.twist === "lag") { $("share").classList.add("lag"); banner("Bad connection"); sfx("swap"); }
+  if (round.twist === "lag" && !calm) { $("share").classList.add("lag"); banner("Bad connection"); sfx("swap"); }
   if (round.twist === "popup") popup();
+  if (round.twist === "dark") { lit = false; cover("dark"); banner(touch ? "Lights out! Move your finger" : "Lights out! Move the mouse"); sfx("swap"); }
+  if (round.twist === "spill") { cover("spill", `<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 6Q8-3 20 4T45 3 70 5 102 3V48q-5 9-9 0t-9 3-8 5-9-6-10 3-9 6-9-9-11 4-9-5-11 5-9-7z" fill="#4a2a17"/><path d="M8 14q14-6 30-2M58 12q16-4 30 1" fill="none" stroke="#7a4b2c" stroke-width="2" stroke-linecap="round"/></svg>`).style.animationDuration = `${round.seconds}s`; banner("Coffee!!"); sfx("wrong"); }
+  if (round.twist === "lies") banner("Somebody in the chat is lying");
+  if (round.twist === "drift" && !calm) { $("share").classList.add("drift"); banner("Who is moving the window?"); }
+  if (round.twist === "refresh") refreshAt = round.seconds * .55;
   if (round.count === 2) banner("2 leaks!");
   if (!calm) { const p = document.createElement("div"); p.className = "pointer"; p.innerHTML = `<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2l15 9-7 1.500-4 6.500z" fill="#fff" stroke="#111" stroke-width="1.500"/></svg><b>${round.person.name}</b>`; $("share").append(p); }
   playing = true; requestAnimationFrame(tick);
@@ -125,7 +150,13 @@ function tick(now) {
   const away = $("screen").querySelector(".away");
   if (away && left <= toastAt) { away.classList.remove("away"); sfx("toast"); }
   if (typed !== null && typed < els.length && used > .55 * typed / els.length) { els[typed].classList.remove("wait"); els[typed].scrollIntoView({ block: "nearest" }); typed++; sfx("type"); }
-  if (flashAt !== null && left <= flashAt) { flashAt = null; $("share").classList.add("gone"); sfx("swap"); banner("Oops, wrong window!"); say("It's gone. Where was the leak?", "Click the place where you saw it."); }
+  if (flashAt !== null && left <= flashAt) { flashAt = null; $("share").classList.add("gone"); sfx("swap"); banner("Oops, wrong window!"); say("It's gone. Did you see a leak?", "Click the place where it was, or say that nothing leaked."); }
+  if (refreshAt !== null && left <= refreshAt) {
+    refreshAt = null; sfx("swap"); banner("The page was refreshed!");
+    const box = $("screen").querySelector('[data-at="main"]'), order = shuffle([...box.children]); // the clicks stay with the items
+    const focused = box.contains(document.activeElement) && document.activeElement; box.append(...order); if (focused) focused.focus({ preventScroll: true }); order.forEach((x, k) => { x.dataset.n = k + 1; });
+  }
+  if (round.twist === "dark" && !lit && !calm) { const d = $("share").querySelector(".dark"); d?.style.setProperty("--x", `${50 + 42 * Math.sin(now / 900)}%`); d?.style.setProperty("--y", `${50 + 42 * Math.sin(now / 1500)}%`); }
   if (now > pointerAt) { pointerAt = now + 700 + Math.random() * 900; const p = $("share").querySelector(".pointer"); if (p) { p.style.left = `${8 + Math.random() * 75}%`; p.style.top = `${10 + Math.random() * 75}%`; } }
   if (round.scroll && !calm) { const s = $("screen").querySelector(".lines"); s.scrollTop = used * 1.15 * (s.scrollHeight - s.clientHeight); }
   if (left < nextTick) { sfx("tick", 1); nextTick -= left < 1 ? .25 : .5; }
@@ -154,7 +185,7 @@ function choose(button, item) {
 function finish(how) {
   playing = false; left = Math.max(0, left); relief(); draw();
   const leaked = round.items.filter((x) => x.kind === "leak"), good = how === "found" || (how === "clear" && round.clean), note = leaked.map((x) => x.note).join(" ");
-  $("popup")?.remove(); $("banner")?.remove(); $("share").classList.remove("gone", "lag"); $("share").querySelector(".pointer")?.remove();
+  cleanScreen();
   els.forEach((b, i) => { b.classList.remove("wait", "away"); if (round.items[i].kind === "leak") { b.classList.add("leak"); b.scrollIntoView({ block: "nearest" }); } });
   if (good) {
     if (!wrong) streak++;
@@ -187,7 +218,8 @@ function end() {
     dailyLog = { n: daily, points, streak: dailyLog?.n === daily - 1 ? dailyLog.streak + 1 : 1 };
     try { localStorage.spotTheLeakDaily = JSON.stringify(dailyLog); } catch { /* private mode */ }
   }
-  $("dailyEnd").hidden = !daily; $("dailyEnd").textContent = daily ? `Daily challenge #${daily}${days(dailyLog.streak)}. Come back tomorrow for the next one.` : "";
+  $("dailyEnd").hidden = !daily; $("dailyEnd").textContent = daily ? `${themeOf(daily).name}, challenge #${daily}${days(dailyLog.streak)}. Tomorrow: ${themeOf(daily + 1).icon} ${themeOf(daily + 1).name}.` : "";
+  $("endDaily").hidden = !!daily || dailyLog?.n === today(); $("endDailyText").textContent = `${themeOf(today()).icon} ${themeOf(today()).name} is still waiting for you.`;
   $("versus").hidden = $("retry").hidden = !target;
   if (target) { const by = points - target.score; $("versus").textContent = by > 0 ? `You beat ${target.score} by ${by} point${by > 1 ? "s" : ""}` : by < 0 ? `So close: ${target.score} to beat, you got ${points}` : `A draw at ${target.score}`; }
   show("end"); $("rank").focus({ preventScroll: true }); scrollTo(0, 0);
@@ -198,8 +230,8 @@ function end() {
 }
 
 function begin(hardMode, challenge = null, day = 0) {
-  initSound(); isHard = hardMode; target = challenge; daily = day; seed = day ? Math.imul(day, 0x9e3779b1) >>> 0 : target ? target.seed : Math.random() * 2 ** 32 >>> 0;
-  rand = mulberry32(seed); rounds = makeGame(isHard); rand = Math.random; points = streak = 0; lives = isHard ? 2 : 3; startedAt = performance.now(); mood = null;
+  initSound(); isHard = hardMode; target = challenge; daily = day; seed = day ? daySeed(day) : target ? target.seed : Math.random() * 2 ** 32 >>> 0;
+  rand = mulberry32(seed); rounds = makeGame(isHard, day); rand = Math.random; points = streak = 0; lives = isHard ? 2 : 3; startedAt = performance.now(); mood = null;
   const used = rounds.map((r) => r.person.name); cast = [...some(["Alex", "Bella", "Chris", "Dora", "Marcus", "Nora"].filter((x) => !used.includes(x)), 3), "HR"].map(makePerson);
   results = []; missed = []; show("game"); play(0); }
 $("again").onclick = () => begin(false);
@@ -207,11 +239,12 @@ $("againHard").onclick = () => begin(true);
 $("retry").onclick = () => begin(target.hard, target);
 $("start").onclick = () => begin(dare?.hard ?? false, dare);
 $("daily").onclick = () => { if (dailyLog?.n === today()) drawDaily(); else begin(false, null, today()); };
-drawDaily();
+$("endDailyBtn").onclick = () => { show("intro"); $("daily").onclick(); };
+drawDaily(); setInterval(drawDaily, 2e4);
 $("startHard").onclick = () => begin(!dare?.hard);
 if (dare) {
   $("dare").textContent = `A friend scored ${dare.score}${dare.hard ? " in hard mode" : ""}. Same 10 screens, can you beat it?`; $("dare").hidden = false;
-  $("start").textContent = "Accept the challenge"; if (dare.hard) $("startHard").textContent = "Normal mode";
+  $("start").textContent = "Accept the challenge"; $("start").className = "btn main"; $("dare").after($("start")); if (dare.hard) $("startHard").textContent = "Normal mode";
 }
 $("crowd").innerHTML = ["calm", "sus", "shock", "happy"].map((m, i) => portrait(makePerson(String(i)), m)).join("");
 $("clear").onclick = () => { if (playing) finish("clear"); };
@@ -220,7 +253,7 @@ const drawSound = () => { $("sound").textContent = `Sound: ${soundOn ? "on" : "o
 $("sound").onclick = () => { soundOn = !soundOn; if (audio) initSound(); if (master) master.gain.value = soundOn ? LOUD : 0; try { localStorage.spotTheLeakSound = soundOn ? "on" : "off"; } catch { /* private mode */ } drawSound(); };
 drawSound();
 $("shareBtn").onclick = async () => {
-  const text = daily ? `Spot the Leak, daily challenge #${daily}: ${points} points${dailyLog.streak > 1 ? ` 🔥${dailyLog.streak}` : ""}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play\nSame screens for everyone today.` : `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
+  const text = daily ? `Spot the Leak #${daily}, ${themeOf(daily).icon} ${themeOf(daily).name}: ${points} points${dailyLog.streak > 1 ? ` 🔥${dailyLog.streak}` : ""}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play\nSame screens for everyone today.` : `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
   try {
     if (navigator.share && matchMedia("(pointer:coarse)").matches) return await navigator.share({ text });
     await navigator.clipboard.writeText(text); $("shareBtn").textContent = "Copied!";

@@ -26,10 +26,15 @@
         <h1>Spot the Leak</h1>
         <p>You're on a call. Someone is sharing their screen. Click the secret before everyone else sees it.</p>
         <p id="dare" hidden></p>
-        <div class="row"><button class="btn main" id="start" type="button">Join the call</button><button class="btn" id="daily" type="button">Daily challenge</button><button class="btn" id="startHard" type="button">Hard mode, double points</button></div>
-        <p id="dailyNote" style="margin-top:16px"></p>
+        <div class="day">
+          <div class="dayhead"><span id="dayIcon" aria-hidden="true"></span><div><small id="dayNo"></small><h2 id="dayName"></h2><p id="dayText"></p></div></div>
+          <button class="btn main" id="daily" type="button">Play today's challenge</button>
+          <p id="dailyNote"></p>
+          <div class="week" id="week" role="img" aria-label="A new theme for every day of the week"></div>
+        </div>
         <p><a href="https://play.apmlabs.dev/play">Play the daily challenge for points</a> and trade them for GhostKey.</p>
-        <p style="font-size:14px;margin-top:20px">10 screens, 3 lives, and less time as you go. Sometimes nothing leaked at all. Every game is different, and every secret is made up.</p>
+        <div class="row"><button class="btn" id="start" type="button">Practice</button><button class="btn" id="startHard" type="button">Hard practice, double points</button></div>
+        <p style="font-size:14px;margin-top:20px">10 screens, 3 lives, and less time as you go. Sometimes nothing leaked at all. Every secret is made up.</p>
       </section>
 
       <section id="game" hidden>
@@ -56,6 +61,7 @@
         <p id="rankText"></p>
         <div class="grid" id="grid"></div>
         <ul id="missed"></ul>
+        <div class="day" id="endDaily" hidden><p id="endDailyText"></p><button class="btn main" id="endDailyBtn" type="button">Play today's challenge</button></div>
         <div class="row"><button class="btn main" id="shareBtn" type="button">Share my score</button><button class="btn" id="again" type="button">Play again</button><button class="btn" id="againHard" type="button">Hard mode</button><button class="btn" id="retry" type="button" hidden>Try the same screens again</button></div>
         <div class="cta"><p>In real life there is no countdown. GhostKey hides API keys in your editor while you share your screen. The sticky note is still your problem.</p><a class="btn" href="/">Try GhostKey free</a></div>
       </section>
@@ -64,6 +70,8 @@
 
   <script src="/play-rounds.js"></script>
   <script src="/play-art.js"></script>
+  <script src="/play-more.js"></script>
+  <script src="/play-days.js"></script>
   <script src="/play.js"></script>
   <script src="/assets/stats.js" defer></script>
   <!-- Cloudflare Web Analytics: cookie-free page counts. -->
