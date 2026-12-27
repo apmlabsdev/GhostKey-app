@@ -253,7 +253,7 @@ const drawSound = () => { $("sound").textContent = `Sound: ${soundOn ? "on" : "o
 $("sound").onclick = () => { soundOn = !soundOn; if (audio) initSound(); if (master) master.gain.value = soundOn ? LOUD : 0; try { localStorage.spotTheLeakSound = soundOn ? "on" : "off"; } catch { /* private mode */ } drawSound(); };
 drawSound();
 $("shareBtn").onclick = async () => {
-  const text = daily ? `Spot the Leak #${daily}, ${themeOf(daily).icon} ${themeOf(daily).name}: ${points} points${dailyLog.streak > 1 ? ` 🔥${dailyLog.streak}` : ""}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play\nSame screens for everyone today.` : `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://ghostkey.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
+  const text = daily ? `Spot the Leak #${daily}, ${themeOf(daily).icon} ${themeOf(daily).name}: ${points} points${dailyLog.streak > 1 ? ` 🔥${dailyLog.streak}` : ""}\n${$("grid").textContent}\nhttps://play.apmlabs.dev/play\nSame screens for everyone today.` : `Spot the Leak${isHard ? " (hard)" : ""}: ${points} points, ${$("rank").textContent}\n${$("grid").textContent}\nhttps://play.apmlabs.dev/play?c=${seed.toString(36)}&s=${points}${isHard ? "&h=1" : ""}\nSame screens. Can you beat me?`;
   try {
     if (navigator.share && matchMedia("(pointer:coarse)").matches) return await navigator.share({ text });
     await navigator.clipboard.writeText(text); $("shareBtn").textContent = "Copied!";
