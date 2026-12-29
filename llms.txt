@@ -1,0 +1,26 @@
+# GhostKey by APM Labs
+
+> 100% offline native Rust desktop app and editor companions that hide common API keys during screen shares and mask secrets pasted into AI chats or Slack. Zero network code, verifiable builds.
+
+## Main Page
+
+- [GhostKey](https://ghostkey.apmlabs.dev/): Product overview, supported editors (VS Code, Cursor, Windsurf, JetBrains, Visual Studio, Neovim), offline verification instructions, and pricing (Free version + 14-day trial, $15 one-time Personal Pro, $49 Team Pack).
+
+## Free Browser Tools (100% Client-Side, No Uploads)
+
+- [Mask API Keys Before You Paste](https://ghostkey.apmlabs.dev/mask): Replace API keys and passwords in logs, configs, or code with readable placeholders locally, and restore real values from replies.
+- [HAR File Cleaner](https://ghostkey.apmlabs.dev/har-cleaner): Remove cookies, authorization headers, tokens, and passwords from `.har` network recordings locally before sharing with support.
+- [API Key Formats & Prefix Checker](https://ghostkey.apmlabs.dev/api-key-formats): Reference table and local checker for OpenAI, Anthropic, AWS, Stripe, GitHub, Google, Slack, and other key prefixes.
+- [Spot the Leak](https://play.apmlabs.dev/play): Free daily browser game to spot leaked secrets on a shared screen.
+
+## Guides
+
+- [Leaked an API Key? What to Do in the First 10 Minutes](https://ghostkey.apmlabs.dev/leaked-api-key)
+- [How to Hide .env From Claude Code and Cursor](https://ghostkey.apmlabs.dev/hide-env-from-claude-code)
+- [How to Hide .env and API Keys While Screen Sharing in VS Code](https://ghostkey.apmlabs.dev/hide-env-while-screen-sharing)
+
+## Studio
+
+- [APM Labs](https://apmlabs.dev/)
+- [Releases & SHA-256 Checksums](https://github.com/apmlabsdev/GhostKey-app/releases)
+- [Privacy Policy](https://legal.apmlabs.dev/ghostkey/privacy.html)
