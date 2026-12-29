@@ -21,7 +21,45 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "What to do when you leak an API key", "description": "You pushed, pasted or showed an API key. What to do now, in order, for OpenAI, Anthropic, Stripe, AWS, GitHub, Google and Slack, and why deleting the commit is not enough.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://ghostkey.apmlabs.dev/leaked-api-key", "image": "https://ghostkey.apmlabs.dev/assets/og-card.png", "author": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What to do when you leak an API key",
+      "description": "You pushed, pasted or showed an API key. What to do now, in order, for OpenAI, Anthropic, Stripe, AWS, GitHub, Google and Slack, and why deleting the commit is not enough.",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://ghostkey.apmlabs.dev/leaked-api-key",
+      "image": "https://ghostkey.apmlabs.dev/assets/og-card.png",
+      "author": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" },
+      "publisher": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "APM Labs", "item": "https://apmlabs.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "GhostKey", "item": "https://ghostkey.apmlabs.dev/" },
+        { "@type": "ListItem", "position": 3, "name": "Leaked an API Key? First 10 Minutes", "item": "https://ghostkey.apmlabs.dev/leaked-api-key" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is deleting a GitHub commit enough after pushing an API key?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Automated scanners monitor public pushes in seconds and older commits remain in history. Always revoke the key at the provider first, then audit logs for unauthorized usage." }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I check after revoking a leaked AWS or GitHub key?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Check for persistence left behind: new IAM users, access keys, or instances across regions in AWS CloudTrail, and new deploy keys or security log events in GitHub." }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
@@ -72,7 +110,7 @@
       <h2 id="git">If you pushed it to GitHub</h2>
       <p>A new commit that removes the key is not enough, because the old commit still has it. Making the repository private does not help either: someone may already have a copy.</p>
       <p>So revoke the key. After that, you generally do not need to rewrite the history, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">says GitHub</a>. Rewriting is for things that you cannot revoke, such as personal data.</p>
-      <p>To stop the next one, turn on <a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection">push protection</a>. It blocks a push that contains a known kind of key.</p>
+      <p>To stop the next one, turn on <a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection">push protection</a> and commit a sanitized <a href="https://apmlabs.dev/tools/env-example/"><code>.env.example</code> template</a> instead of real environment files.</p>
 
       <h2 id="call">If you showed it on a call or in a video</h2>
       <p>One clear frame is enough to read it, and calls are often recorded. Treat it like a public leak: revoke first, then cut or blur that part. Here is <a href="/hide-env-while-screen-sharing">how to hide .env files before you share your screen</a>.</p>
