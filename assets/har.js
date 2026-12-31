@@ -63,13 +63,31 @@ else {
     if (s && !lines.length) lines.push('Nothing secret was found. Read it once yourself before you send it.');
     $('found').replaceChildren(...lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
   };
-  const open = async (file) => { if (!file) return; name = file.name; $('status').textContent = 'Reading the file...'; source = await file.text(); run(); };
-  $('file').addEventListener('change', (e) => open(e.target.files[0]));
+  let latestRead = 0;
+  const open = async (file) => {
+    if (!file) return;
+    const request = ++latestRead;
+    source = result = null;
+    $('save').disabled = true;
+    $('found').replaceChildren();
+    $('status').textContent = 'Reading the file...';
+    try {
+      const text = await file.text();
+      if (request !== latestRead) return;
+      name = file.name;
+      source = text;
+      run();
+    } catch {
+      if (request === latestRead) $('status').textContent = 'Could not read the file. Choose it again.';
+    }
+  };
+  $('file').addEventListener('change', (e) => { open(e.target.files[0]); e.target.value = ''; });
   $('drop').addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('drag'); });
   $('drop').addEventListener('dragleave', () => $('drop').classList.remove('drag'));
   $('drop').addEventListener('drop', (e) => { e.preventDefault(); $('drop').classList.remove('drag'); open(e.dataTransfer.files[0]); });
   $('bodies').addEventListener('change', () => { if (source !== null) run(); });
   $('sample').addEventListener('click', () => {
+    latestRead++;
     name = 'example.har';
     source = JSON.stringify({ log: { version: '1.2', creator: { name: 'example', version: '1' }, entries: [{
       request: { method: 'POST', url: 'https://shop.example.com/api/cart?session_id=8f2a91c0&page=2', headers: [{ name: 'Cookie', value: 'sid=8f2a91c0' }, { name: 'Authorization', value: 'Bearer made-up-token-123456' }, { name: 'Accept', value: '*/*' }], cookies: [{ name: 'sid', value: '8f2a91c0' }], queryString: [{ name: 'session_id', value: '8f2a91c0' }, { name: 'page', value: '2' }], postData: { mimeType: 'application/json', text: '{"password":"made up"}' } },

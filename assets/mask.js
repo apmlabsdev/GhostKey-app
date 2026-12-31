@@ -75,10 +75,14 @@ else if (document.getElementById('in')) {
     run();
   });
   $('clear').addEventListener('click', () => { $('in').value = $('reply').value = ''; run(); $('in').focus(); });
-  for (const [btn, from] of [['copy', () => last.text], ['copy-back', () => $('restored').textContent]]) $(btn).addEventListener('click', async () => {
+  for (const [btn, from] of [['copy', () => last.text], ['copy-back', () => $('restored').textContent]]) {
     const label = $(btn).textContent;
-    try { await navigator.clipboard.writeText(from()); $(btn).textContent = 'Copied'; } catch { $(btn).textContent = 'Select and copy it'; }
-    setTimeout(() => { $(btn).textContent = label; }, 1600);
-  });
+    let timer;
+    $(btn).addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(from()); $(btn).textContent = 'Copied'; } catch { $(btn).textContent = 'Select and copy it'; }
+      clearTimeout(timer);
+      timer = setTimeout(() => { $(btn).textContent = label; }, 1600);
+    });
+  }
   run();
 }
