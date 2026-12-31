@@ -225,7 +225,7 @@
             <a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a>
           </div>
           <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li><a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a></li><li class="only-win plain"><a href="#windows-warning">Not signed yet: check the file</a></li></ul>
-          <p class="note only-mob">GhostKey runs on computers.</p>
+          <p class="note only-mob">GhostKey does not run on phones.</p>
         </div>
       </section>
 
@@ -237,9 +237,9 @@
           <div class="stage">
             <div class="real">
               <span class="sr slim-only">A .env file with a Stripe key and an Anthropic key. The switch covers them with names.</span>
-              <div><img src="/assets/editor-off.webp" alt="A .env file in VS Code. A Stripe key and an Anthropic key are readable." width="940" height="250" fetchpriority="high" /><div class="lines" aria-hidden="true"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="key">sk_live_51NxYzAbCd…</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="key">sk-ant-api03-9kLm…</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
-              <div class="over"><img src="/assets/editor-on.webp" alt="The same file with GhostKey On Air. Each key is covered by its name, such as {{STRIPE_KEY_1}}." width="940" height="250" fetchpriority="high" /><div class="lines" aria-hidden="true"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="mask">██ {{STRIPE_KEY_1}}</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="mask">██ {{ANTHROPIC_KEY_1}}</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
-              <span class="tag off" aria-hidden="true">Without GhostKey</span>
+              <div><img src="/assets/editor-off.webp" alt="A .env file in VS Code. A Stripe key and an Anthropic key are readable." width="800" height="213" fetchpriority="high" /><div class="lines" aria-hidden="true"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="key">sk_live_51NxYzAbCd…</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="key">sk-ant-api03-9kLm…</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
+              <div class="over"><img src="/assets/editor-on.webp" alt="The same file with GhostKey On Air. Each key is covered by its name, such as {{STRIPE_KEY_1}}." width="800" height="213" fetchpriority="high" /><div class="lines" aria-hidden="true"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="mask"><span aria-hidden="true">██ </span>{{STRIPE_KEY_1}}</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="mask"><span aria-hidden="true">██ </span>{{ANTHROPIC_KEY_1}}</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
+              <span class="tag off" aria-hidden="true">Without GhostKey</span><span class="tag with" aria-hidden="true">With GhostKey</span>
               <span class="line" aria-hidden="true"><i>&#8596;<b>Drag to compare</b></i></span>
               <input type="range" min="0" max="100" value="0" aria-label="Uncover the keys" aria-valuetext="Keys hidden" />
             </div>
@@ -254,8 +254,8 @@
         </div>
         </div>
         <ul class="editors" aria-label="Works in"><li>VS Code</li><li>Cursor</li><li>Windsurf</li><li>JetBrains</li><li>Visual Studio</li><li>Neovim</li></ul>
-        <p class="auto"><b>Starts by itself on Windows</b> with Zoom, OBS and Loom, and when Teams, Discord or Google Meet uses your microphone.</p>
-        <p class="note mid">Made for Windows first, with early macOS and Linux builds. <a href="#where">What works where</a><br /><a href="#watch">Watch the 80-second demo</a></p>
+        <p class="auto"><b>Goes On Air by itself</b> on Windows while GhostKey is running: when Zoom, OBS or Loom is open, or Teams, Discord or Google Meet uses your microphone.</p>
+        <p class="note mid">Windows first, with early macOS and Linux builds. <a href="#where">What works where</a><span class="wide-only"><a href="#watch">Watch the 80-second demo</a></span></p>
       </section>
 
       <section class="chapter" id="how">
@@ -268,14 +268,14 @@
               <p>When the call starts, keys turn into names. Your file on disk does not change. Needs Pro or the 14-day trial.</p>
               <p><b>These stay visible:</b> emails, card numbers, passwords that are short or have no digit, and keys in the terminal or a chat panel. Close those first.</p>
               <details class="more"><summary>When it starts, and what it covers</summary>
-              <p>On Windows it starts by itself with OBS, Zoom and Loom, and when Teams, Discord or a browser call uses your microphone. Joining without one? Turn it on with one click.</p>
+              <p>GhostKey has to be running. In Settings you can let it start with your computer. Joining a call without a microphone? Go On Air with one click.</p>
               <p>About 30 kinds of secrets. For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Private key blocks are covered in the VS Code family, JetBrains and Neovim, not yet in Visual Studio.</p>
                             <p><b>Before your first call</b>, open a sample file with a dummy API key and join a private test call from a second device. If the second screen shows the key, stop sharing and check your editor connection.</p></details>
             </div>
             <div class="win code"><div class="win-top"><span>payments.js</span><b class="air">On Air</b></div><div class="env">
               <div data-n="11"><span><i>import</i> Stripe <i>from</i> "stripe";</span></div>
               <div data-n="12"><span>const stripe = new Stripe(</span></div>
-              <div data-n="13"><span>&nbsp; "<span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYzQ9a…</s><s class="mask">██ {{STRIPE_KEY_1}}<span class="tail"> · ON-AIR SHIELD</span></s></span>"</span></div>
+              <div data-n="13"><span>&nbsp; "<span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYzQ9a…</s><s class="mask"><span aria-hidden="true">██ </span>{{STRIPE_KEY_1}}<span class="tail"> · ON-AIR SHIELD</span></s></span>"</span></div>
               <div data-n="14"><span>);</span></div>
               <div data-n="15"><span>await stripe.charges.list();</span></div>
             </div></div>
@@ -317,7 +317,7 @@ curl -u <span class="mask">{{STRIPE_KEY_1}}</span>:</code></div>
             </div>
           </article>
         </div>
-        <a class="video film" href="https://www.youtube.com/watch?v=C10N_1oKsnA" id="watch" data-yt="C10N_1oKsnA" data-title="GhostKey demo video"><img class="frame" src="/assets/editor-on.webp" alt="" width="940" height="250" loading="lazy" /><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><span><b>Watch it hide a key</b><i>Play the 80-second demo</i></span></a>
+        <a class="video film" href="https://www.youtube.com/watch?v=C10N_1oKsnA" id="watch" data-yt="C10N_1oKsnA" data-title="GhostKey demo video"><img class="frame" src="/assets/editor-on.webp" alt="" width="800" height="213" loading="lazy" /><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><span><b>Watch it hide a key</b><i>Play the 80-second demo</i></span></a>
       </section>
 
       <section class="chapter" id="proof">
@@ -348,6 +348,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <div class="win-top"><span>Check it yourself</span><b class="on">What the app shows</b></div>
             <dl>
               <div class="big"><dt>Windows network libraries loaded now</dt><dd>none</dd></div>
+              <div class="only-slim"><dt>Secrets</dt><dd>in memory only</dd></div>
+              <div class="only-slim"><dt>License check</dt><dd>on this PC</dd></div>
             </dl>
             <figure><img src="/assets/check-it-yourself.webp" alt="The Check it yourself window in GhostKey 0.4, with the same lines" width="656" height="343" loading="lazy" /><figcaption>The real window, in GhostKey 0.4</figcaption></figure>
           </div>
@@ -392,7 +394,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <h3>Team Pack</h3>
             <p class="price">$49 <small>once, 5 people</small></p>
             <a class="btn quiet" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack, $49</a>
-            <p>One key for five people in one organization, with shared rules and priority support. All v1.x updates.</p>
+            <p>One license key for five people in one organization, with shared rules and priority support. All v1.x updates.</p>
             <details class="more incl" open><summary>What you get</summary>
             <ul class="ticks">
               <li>Everything in Personal Pro, for five</li>
@@ -424,7 +426,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <li>
             <h3>Go On Air</h3>
             <p>Open a file with a key in it and click Go On Air on the Vault page. You should see a name instead of the key.</p>
-            <p class="proofline"><code>STRIPE_KEY=</code><span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYz</s><s class="mask">██ {{STRIPE_KEY_1}}</s></span></p>
+            <p class="proofline"><code>STRIPE_KEY=</code><span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYz</s><s class="mask"><span aria-hidden="true">██ </span>{{STRIPE_KEY_1}}</s></span></p>
           </li>
         </ol>
         <div class="folds">

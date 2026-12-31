@@ -36,7 +36,7 @@ document.querySelectorAll('.split input[type=range]').forEach((range) => {
 });
 // Desktop programs on a phone: send the page to the computer instead of opening a download.
 if (/Android|iPhone|iPad|iPod|Mobi/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.querySelectorAll('[data-desk]').forEach((a) => {
-  a.textContent = 'Send to my computer';
+  a.textContent = a.dataset.label || 'Send to my computer';
   a.setAttribute('aria-live', 'polite');
   a.addEventListener('click', async (e) => {
     e.preventDefault();
@@ -47,18 +47,22 @@ if (/Android|iPhone|iPad|iPod|Mobi/.test(navigator.userAgent) || (/Macintosh/.te
     } catch (err) { if (err.name !== 'AbortError') a.textContent = url; }
   });
 });
+if (/Windows/.test(navigator.userAgent)) document.querySelectorAll('[data-win]').forEach((a) => { a.href = a.dataset.win; });
 // The real editor picture: drag the line, or use the switch.
 document.querySelectorAll('.call').forEach((call) => {
   const real = call.querySelector('.real'), box = call.querySelector('.switch input'), range = real?.querySelector('input');
   if (!range) return;
-  const edge = () => matchMedia('(max-width:700px)').matches ? 46 : 57; // where the first key starts in the picture
-  const say = () => range.setAttribute('aria-valuetext', box.checked ? 'Keys hidden' : 'Keys visible');
+  const edge = () => matchMedia('(max-width:700px)').matches ? 46 : 25; // where the first key starts in the picture
+  const pics = real.querySelectorAll('img');
+  const say = () => { range.setAttribute('aria-valuetext', box.checked ? 'Keys hidden' : 'Keys visible'); pics.forEach((p, i) => p.setAttribute('aria-hidden', box.checked === !i)); };
   const set = (value, on) => { real.style.setProperty('--at', value + '%'); real.classList.add('drag'); range.value = value; box.checked = on; say(); };
   const rest = () => { real.classList.remove('drag'); real.style.removeProperty('--at'); range.value = box.checked ? 0 : 100; say(); };
   let before;
-  range.addEventListener('pointerdown', () => { before = [range.value, box.checked, real.classList.contains('drag')]; }, { capture: true });
+  range.addEventListener('pointerdown', () => { before = [range.value, box.checked || 'playing' in call.dataset, real.classList.contains('drag')]; }, { capture: true });
   range.addEventListener('input', () => { set(range.value, range.value < edge()); call.dispatchEvent(new Event('touched')); });
-  // A finger that only scrolls the page must not move the line.
+  range.addEventListener('keydown', (e) => { const by = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key]; if (!by) return; e.preventDefault(); range.value = +range.value + by; range.dispatchEvent(new Event('input')); });
+  say();
+  // A finger that only scrolls the page must not move the line. A demo that was playing ends with the keys covered.
   range.addEventListener('pointercancel', () => { if (!before) return; box.checked = before[1]; if (before[2]) set(before[0], before[1]); else rest(); });
   box.addEventListener('change', rest);
   call.addEventListener('replay', rest);
@@ -115,7 +119,7 @@ if (!calm && 'IntersectionObserver' in window) {
     const box = call.querySelector('.switch input'), say = call.querySelector('.say');
     if (!box) return;
     let timer, played = false;
-    const stop = () => { clearTimeout(timer); say?.setAttribute('aria-live', 'polite'); };
+    const stop = () => { clearTimeout(timer); delete call.dataset.playing; say?.setAttribute('aria-live', 'polite'); };
     box.addEventListener('change', () => { played = true; stop(); });
     call.addEventListener('touched', () => { played = true; stop(); });
     const watch = new IntersectionObserver(([e]) => {
@@ -124,9 +128,10 @@ if (!calm && 'IntersectionObserver' in window) {
       watch.disconnect();
       say?.setAttribute('aria-live', 'off');
       call.classList.add('live');
+      call.dataset.playing = '';
       const turn = (on) => { box.checked = on; call.dispatchEvent(new Event('replay')); };
       timer = setTimeout(() => { turn(false); timer = setTimeout(() => { turn(true); stop(); }, 2300); }, 900);
-    }, { threshold: .2 });
+    }, { threshold: .75 });
     watch.observe(call);
   });
 }
