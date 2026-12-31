@@ -161,6 +161,14 @@
         },
         {
           "@type": "Question",
+          "name": "Who makes GhostKey?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "APM Labs, a small independent studio. We also make Usual, UmbraMail and Wake. Write to us at support@apmlabs.dev."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do we activate the five team seats?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -178,7 +186,7 @@
     :root { --chat-base:#1e1f29; }
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
   </style>
-  <noscript><style>.tabs, [data-copy], .switch { display: none !important; }</style></noscript>
+  <noscript><style>.tabs, [data-copy], .switch, .real .line, .real input, .live-scene .win-bot, .how-it { display: none !important; }</style></noscript>
 </head>
 <body class="gk" data-paper data-cover>
   <a class="skip" href="#main">Skip to content</a>
@@ -201,7 +209,7 @@
         <div class="sky" aria-hidden="true"></div>
         <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" fetchpriority="high" /><span><s class="key">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
         <div class="say-it">
-          <h1>Hide API&nbsp;keys while screen sharing.</h1>
+          <h1>Hide <span class="ink">API&nbsp;keys</span> while screen sharing.</h1>
           <p class="lead">GhostKey turns the keys in your editor and clipboard into names, on calls and streams. It has no network code.</p>
           <div class="row">
             <a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a>
@@ -209,27 +217,22 @@
             <a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy GhostKey Personal Pro for $15 once at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a>
           </div>
           <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li><a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a></li></ul>
-          <p class="note only-win">The Windows ZIP is not signed yet. <a href="#windows-warning">How to check it</a></p>
           <p class="note only-mob">GhostKey runs on computers, not on phones.</p>
         </div>
       </section>
 
       <section class="see" id="demo">
-        <h2>Flip the switch. See what the call sees.</h2>
+        <h2 class="sr">See what the call sees</h2>
         <div class="scene live-scene">
         <div class="win call">
-          <div class="win-top"><span>Screen share demo</span><b class="on">Keys masked</b><b class="off">Keys visible</b></div>
+          <div class="win-top"><span>What the call sees</span><b class="on">Keys hidden</b><b class="off">Keys visible</b></div>
           <div class="stage">
-            <div class="env">
-              <div class="tabbar"><span>.env.production</span><span>server.js</span></div>
-              <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
-              <div data-n="2"><span><i>STRIPE_KEY</i>=<s class="on mask">██ {{STRIPE_KEY_1}}<span class="tail"> · ON-AIR SHIELD</span></s><s class="off key">sk_live_51NxYzQ9a…</s></span></div>
-              <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">██ {{OPENAI_KEY_1}}<span class="tail"> · ON-AIR SHIELD</span></s><s class="off key">sk-proj-8vQpR2mT…</s></span></div>
-              <div data-n="4"><span><i>PORT</i>=4000</span></div>
-              <div data-n="5"><span><i>DATABASE_URL</i>=<s class="on mask">██ {{DB_CREDS_1}}<span class="tail"> · ON-AIR SHIELD</span></s><s class="off key">postgres://a:p9xK7v@db</s></span></div>
-              <div data-n="6"><span><i>LOG_LEVEL</i>=info</span></div>
-              <div data-n="7"><span><i>REGION</i>=eu-west-1</span></div>
-              <div data-n="8"><span><i>CACHE_TTL</i>=300</span></div>
+            <div class="real">
+              <picture><source media="(max-width:700px)" srcset="/assets/editor-off-s.webp" width="540" height="315" /><img src="/assets/editor-off.webp" alt="A .env file in VS Code. A Stripe key and an Anthropic key are readable." width="940" height="437" fetchpriority="high" /></picture>
+              <picture class="over"><source media="(max-width:700px)" srcset="/assets/editor-on-s.webp" width="540" height="315" /><img src="/assets/editor-on.webp" alt="The same file with GhostKey On Air. Each key is covered by its name, such as {{STRIPE_KEY_1}}." width="940" height="437" fetchpriority="high" /></picture>
+              <span class="tag off" aria-hidden="true">Without GhostKey</span>
+              <span class="line" aria-hidden="true"><i>&#8596;</i></span>
+              <input type="range" min="0" max="100" value="0" aria-label="Uncover the keys" aria-valuetext="Keys hidden" />
             </div>
             <div class="faces on" id="calm" aria-hidden="true"></div>
             <div class="faces off" id="shock" aria-hidden="true"></div>
@@ -237,12 +240,12 @@
           <p class="say" aria-live="polite"><span class="on"><b>Nora:</b> Looks good. Can you scroll down?</span><span class="off"><b>Marcus:</b> Uh, is that the live Stripe key?</span></p>
           <div class="win-bot">
             <label class="switch"><input type="checkbox" id="shield" aria-label="GhostKey" checked /><span>GhostKey is <span class="on">on</span><span class="off">off</span></span></label>
-            <span>Try it. These keys are made up.</span>
+            <span>Drag the line. Real VS Code, made-up keys.</span>
           </div>
         </div>
         </div>
         <ul class="editors" aria-label="Works in"><li>VS Code</li><li>Cursor</li><li>Windsurf</li><li>JetBrains</li><li>Visual Studio</li><li>Neovim</li></ul>
-        <p class="note mid">Made for Windows first, with early macOS and Linux builds. <a href="#where">What works where</a></p>
+        <p class="note mid">Made for Windows first, with early macOS and Linux builds. <a href="#where">What works where</a><span class="only-win"><br />The Windows ZIP is not signed yet. <a href="#windows-warning">How to check it</a></span></p>
       </section>
 
       <section class="chapter" id="how">
@@ -253,9 +256,9 @@
             <div class="tell">
               <h3>From your editor, on a call</h3>
               <p>When the call starts, keys turn into names. Your file on disk does not change. Needs Pro or the 14-day trial.</p>
-              <p>On Windows it starts by itself with OBS, Zoom and Loom, and when Teams, Discord or a browser call uses your microphone. Joining without one? Turn it on with one click.</p>
               <p><b>These stay visible:</b> emails, card numbers, passwords that are short or have no digit, and keys in the terminal or a chat panel. Close those first.</p>
-              <details class="more"><summary>What it covers, and what it misses</summary>
+              <details class="more"><summary>When it starts, and what it covers</summary>
+              <p>On Windows it starts by itself with OBS, Zoom and Loom, and when Teams, Discord or a browser call uses your microphone. Joining without one? Turn it on with one click.</p>
               <p>About 30 kinds of secrets. For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Private key blocks are covered in the VS Code family, JetBrains and Neovim, not yet in Visual Studio.</p>
                             <p><b>Before your first call</b>, open a sample file with a dummy API key and join a private test call from a second device. If the second screen shows the key, stop sharing and check your editor connection.</p></details>
             </div>
@@ -268,19 +271,28 @@
             </div></div>
           </article>
 
-          <article class="scene way violet">
+          <article class="scene way wide flip violet">
             <div class="tell">
               <h3>Into Slack or an AI chat</h3>
               <p>The chat gets a name, so your question still makes sense. On a call, a key GhostKey recognizes is masked as soon as you copy it. Off a call, with Pro or the trial, it is masked when you switch to the chat.</p>
-              <p>To put the real key back on Windows, copy the answer after the call and press <kbd>Ctrl+Alt+V</kbd> in your editor. It is blocked while you are On Air. GhostKey forgets a key after 15 minutes. With Pro you can set a longer time.</p>
+              <details class="more"><summary>How the real key comes back</summary>
+              <p>On Windows, copy the answer after the call and press <kbd>Ctrl+Alt+V</kbd> in your editor. It is blocked while you are On Air. GhostKey forgets a key after 15 minutes. With Pro you can set a longer time.</p></details>
             </div>
-            <div class="talk">
-              <p class="me">Why does this fail?<br /><code>curl -u <span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span>:</code></p>
-              <p class="ai">You are missing the address. Add <code>api.stripe.com</code> after <s class="mask">{{STRIPE_KEY_1}}</s></p>
+            <div class="talk" id="try-chat">
+              <div class="ask" hidden>
+                <label for="chat-in">Your message. Change it, or paste your own.</label>
+                <textarea id="chat-in" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off">Why does this fail?
+curl -u sk_live_51NxYzQ9a7:</textarea>
+                <div class="chips"><button type="button" aria-pressed="true" data-r="You are missing the address. Add api.stripe.com after {{STRIPE_KEY_1}}:" data-t="Why does this fail?&#10;curl -u sk_live_51NxYzQ9a7:">Stripe key</button><button type="button" aria-pressed="false" data-r="Yes. {{PASSWORD_1}} is in the right place, before the @." data-t="Is this address right?&#10;postgres://admin:p9xK7vQ2@db:5432/app">Database</button><button type="button" aria-pressed="false" data-r="Looks fine. {{OPENAI_KEY_1}} and the port are set." data-t="Is this file complete?&#10;OPENAI_API_KEY=sk-proj-8vQpR2mT4xYz&#10;PORT=4000">.env file</button></div>
+              </div>
+              <div class="me"><small>What the chat gets</small><code id="chat-out">Why does this fail?
+curl -u <s class="mask">{{STRIPE_KEY_1}}</s>:</code></div>
+              <p class="ai" id="chat-reply">You are missing the address. Add api.stripe.com after {{STRIPE_KEY_1}}:</p>
+              <small class="how-it">Runs in this tab, and your text is not sent. The app knows more kinds of keys than this demo.</small>
             </div>
           </article>
 
-          <article class="scene way blue" id="safe-screen">
+          <article class="scene way wide blue" id="safe-screen">
             <div class="tell">
               <h3>With your whole screen <span class="badge">Experimental</span></h3>
               <p>On Windows, share the <b>GhostKey safe screen</b> window instead of your screen. It shows your main screen about a second late, after GhostKey has checked the text on it.</p>
@@ -307,6 +319,7 @@
               <li><b>No account and no telemetry.</b> Your license is checked on your computer.</li>
               <li><b>Test it without tools.</b> On Windows, open Resource Monitor, then Network. It lists every program that uses the network, and ghostkey.exe should not be there.</li>
             </ul>
+            <p class="checks"><a href="https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3" target="_blank" rel="noopener">VirusTotal scan (v0.4.0)</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a></p>
         <details class="more"><summary>Check it with developer tools</summary>
         <p>List the libraries the app asks for.</p>
         <div class="tabs" role="group" aria-label="Your system" style="margin-top:28px">
@@ -318,8 +331,6 @@
 dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         <div class="row" style="margin-top:14px">
           <button class="btn quiet small" type="button" data-copy="proof-code">Copy command</button>
-          <a href="https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3" target="_blank" rel="noopener">VirusTotal scan (v0.4.0)</a>
-          <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>
         </div>
         </details>
           </div>
@@ -470,6 +481,10 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <p>GhostKey never goes online, so it cannot update itself. In Settings, <b>Check for updates</b> opens the download page in your browser. You can also follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>.</p>
           </details>
           <details>
+            <summary>Who makes GhostKey?</summary>
+            <p>APM Labs, a small independent studio. We also make <a href="https://apmlabs.dev/usual/">Usual</a>, <a href="https://apmlabs.dev/umbramail/">UmbraMail</a> and <a href="https://apmlabs.dev/wake/">Wake</a>. Write to us at <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a>.</p>
+          </details>
+          <details>
             <summary>How do we activate the five team seats?</summary>
             <p>Share the key privately with licensed teammates only. Each person opens <b>Team and license</b> in GhostKey, pastes the team key and clicks <b>Activate</b>. Activation works offline.</p>
           </details>
@@ -502,6 +517,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
       </section>
     </main>
 
+    <div class="dock only-mob" inert><button class="btn send-link" type="button" aria-live="polite">Send the trial to my computer</button><a href="#pricing">Pricing</a></div>
+
     <footer class="foot cols">
       <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
       <nav aria-label="GhostKey"><b>GhostKey</b><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
@@ -510,6 +527,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
     </footer>
   </div>
 
+  <script src="/assets/mask.js"></script>
   <script src="/assets/site.js"></script>
   <script src="/play-art.js"></script>
   <script>
@@ -525,6 +543,31 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
     draw('shock', ['shock', 'sus', 'shock', 'shock']);
     draw('crowd', ['sus', 'calm', 'shock', 'happy']);
 
+
+    // Try it in the chat card: the same rules as the free /mask tool.
+    const chat = (id) => document.getElementById('chat-' + id), chips = [...document.querySelectorAll('.chips button')];
+    const sendChat = () => { chat('out').replaceChildren(...mask(chat('in').value).parts.map((p) => {
+      const el = document.createElement(p.masked ? 's' : 'span');
+      if (p.masked) el.className = 'mask';
+      el.textContent = p.text;
+      return el;
+    })); };
+    chat('in').addEventListener('input', () => { sendChat(); chat('reply').hidden = true; chips.forEach((b) => b.setAttribute('aria-pressed', 'false')); });
+    chips.forEach((b) => b.addEventListener('click', () => {
+      chat('in').value = b.dataset.t; sendChat();
+      chat('reply').textContent = b.dataset.r; chat('reply').hidden = false;
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    }));
+    document.querySelector('.ask').hidden = false;
+
+    // The phone bar shows when no other trial button is on the screen.
+    const dock = document.querySelector('.dock'), near = new Set();
+    const dockWatch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => near[e.isIntersecting ? 'add' : 'delete'](e.target));
+      const on = !near.size && scrollY > 300;
+      dock.classList.toggle('up', on); dock.inert = !on;
+    });
+    document.querySelectorAll('.spot, #pricing, #install > .row, .end, .foot').forEach((el) => dockWatch.observe(el));
 
     const snippets = {
       win: document.getElementById('proof-code').textContent,

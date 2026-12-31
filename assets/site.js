@@ -1,5 +1,7 @@
 // Shared by apm-labs-site and GhostKey-app: change both.
 document.addEventListener('click', async (e) => {
+  const play = e.target.closest('.play');
+  if (play) { const film = play.parentElement.querySelector('video'); film.controls = true; film.play(); film.focus(); play.remove(); return; }
   const video = e.target.closest('.video[data-yt]');
   if (video) {
     e.preventDefault();
@@ -32,6 +34,43 @@ document.querySelectorAll('.split input[type=range]').forEach((range) => {
   window.addEventListener('pageshow', sync);
   sync();
 });
+// The real editor picture: drag the line, or use the switch.
+document.querySelectorAll('.call').forEach((call) => {
+  const real = call.querySelector('.real'), box = call.querySelector('.switch input'), range = real?.querySelector('input');
+  if (!range) return;
+  const say = () => range.setAttribute('aria-valuetext', box.checked ? 'Keys hidden' : 'Keys visible');
+  range.addEventListener('input', () => { real.style.setProperty('--at', range.value + '%'); real.classList.add('drag'); box.checked = range.value < 50; box.dispatchEvent(new Event('drag')); say(); });
+  box.addEventListener('change', () => { real.classList.remove('drag'); real.style.removeProperty('--at'); range.value = box.checked ? 0 : 100; say(); });
+});
+// One round play button over our own video. Without this script the browser's own controls stay.
+document.querySelectorAll('.screenbox video').forEach((film) => {
+  film.controls = false;
+  film.insertAdjacentHTML('afterend', '<button class="play" type="button">Play the demo</button>');
+});
+// The email preview moves its line once, to show that it can be moved.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.split input[type=range]').forEach((range) => {
+  let start, touched = false;
+  const step = (now) => {
+    if (touched) return;
+    start ??= now;
+    const t = Math.min(1, (now - start) / 2200);
+    range.value = 50 + 34 * Math.sin(t * Math.PI * 2) * (1 - t * .35);
+    range.dispatchEvent(new Event('change'));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  const peek = new IntersectionObserver(([e]) => { if (e.isIntersecting) { peek.disconnect(); setTimeout(() => requestAnimationFrame(step), 700); } }, { threshold: .6 });
+  ['pointerdown', 'keydown'].forEach((type) => range.addEventListener(type, () => { touched = true; }));
+  peek.observe(range);
+});
+// Light that follows the mouse over a card, and a ghost that leans towards it.
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  const spot = document.querySelector('.spot');
+  addEventListener('pointermove', (e) => {
+    const card = e.target.closest?.('.scene, .tiers > div, .steps > li, .facts > *, .products > article, .reads > div');
+    if (card) { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', e.clientX - r.left + 'px'); card.style.setProperty('--my', e.clientY - r.top + 'px'); }
+    if (spot && scrollY < innerHeight) { spot.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); spot.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); }
+  }, { passive: true });
+}
 // A link to a section on the same page closes the phone menu.
 document.getElementById('nav')?.addEventListener('click', (e) => { if (e.target.closest('a') && e.currentTarget.matches('[popover]') && e.currentTarget.hidePopover) try { e.currentTarget.hidePopover(); } catch { /* not open */ } });
 // Sections below the first screen fade in once. Without this script, everything is simply visible.
@@ -43,7 +82,7 @@ if (!calm && 'IntersectionObserver' in window) {
     // Also the ones a fast scroll jumped over.
     document.querySelectorAll('.later:not(.seen)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * .92) show(el); });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.products > *, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .kit > a, .reads > *, .inboxes > *, .log article, .faq').forEach((el) => {
+  document.querySelectorAll('.products > *, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .close, .sorts > *, .kit > a, .reads > *, .inboxes > *, .log article, .faq').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('later');
     seen.observe(el);
@@ -54,7 +93,7 @@ if (!calm && 'IntersectionObserver' in window) {
     if (!box) return;
     let timer, played = false;
     const stop = () => { clearTimeout(timer); say?.setAttribute('aria-live', 'polite'); };
-    box.addEventListener('change', () => { played = true; stop(); });
+    ['change', 'drag'].forEach((type) => box.addEventListener(type, () => { played = true; stop(); }));
     const watch = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || played) return;
       played = true;
@@ -62,7 +101,7 @@ if (!calm && 'IntersectionObserver' in window) {
       say?.setAttribute('aria-live', 'off');
       call.classList.add('live');
       box.checked = false;
-      timer = setTimeout(() => { box.checked = true; stop(); }, 1500);
+      timer = setTimeout(() => { box.checked = true; stop(); }, 2100);
     }, { threshold: .5 });
     watch.observe(call);
   });
