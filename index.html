@@ -124,7 +124,7 @@
           "name": "How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "GhostKey looks at the active window and the browser tab title, on your computer. AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) get readable names like {{STRIPE_KEY_1}}. While you are On Air, every key you copy is masked, whatever the app. Off a call, localhost and developer tabs are left alone. After the call, on Windows, copy the answer and press Ctrl+Alt+V in your editor to put the real values back."
+            "text": "GhostKey looks at the active window and the browser tab title, on your computer. AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) get readable names like {{STRIPE_KEY_1}}. While you are On Air, every key you copy is masked, whatever the app. Off a call, localhost and developer tabs are left alone. After the call, on Windows, copy the answer and press Ctrl+Alt+V in your editor to put the real values back. This needs Pro or the trial, and GhostKey forgets a key after 15 minutes, unless you set a longer time in Settings."
           }
         },
         {
@@ -170,6 +170,7 @@
     :root { --chat-base:#1e1f29; }
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
   </style>
+  <noscript><style>.tabs, [data-copy], .switch { display: none !important; }</style></noscript>
 </head>
 <body class="gk" data-paper data-cover>
   <a class="skip" href="#main">Skip to content</a>
@@ -183,7 +184,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">Questions</a>
         <a href="https://play.apmlabs.dev/play">Game</a>
-        <a class="btn not-win" href="#install">Try it free</a><a class="btn only-win" href="/download">Try it free</a>
+        <a class="btn not-win not-mob" href="#install">Try it free</a><button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button><a class="btn only-win" href="/download">Try it free</a>
       </nav>
     </header>
 
@@ -243,9 +244,9 @@
           <article class="scene way wide orange">
             <div class="tell">
               <h3>From your editor, on a call</h3>
-              <p>When the call starts, keys turn into names. Your file on disk does not change.</p>
+              <p>When the call starts, keys turn into names. Your file on disk does not change. Needs Pro or the 14-day trial.</p>
               <p>On Windows it starts by itself with OBS, Zoom and Loom, and when Teams, Discord or a browser call uses your microphone. Joining without one? Turn it on with one click.</p>
-              <p><b>Emails, card numbers and passwords that are short or have no digit stay visible</b>, so close that file first.</p>
+              <p><b>These stay visible:</b> emails, card numbers, passwords that are short or have no digit, and keys in the terminal or a chat panel. Close those first.</p>
               <details class="more"><summary>What it covers, and what it misses</summary>
               <p>About 30 kinds of secrets. For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Private key blocks are covered in the VS Code family, JetBrains and Neovim, not yet in Visual Studio.</p>
                             <p><b>Before your first call</b>, open a sample file with a dummy API key and join a private test call from a second device. If the second screen shows the key, stop sharing and check your editor connection.</p></details>
@@ -262,8 +263,8 @@
           <article class="scene way violet">
             <div class="tell">
               <h3>Into Slack or an AI chat</h3>
-              <p>The chat gets a name, so your question still makes sense. On a call, every key you copy is masked. Off the call, developer tools and localhost keep the real one.</p>
-              <p>After the call, on Windows, copy the answer and press <kbd>Ctrl+Alt+V</kbd> in your editor. The real value is back.</p>
+              <p>The chat gets a name, so your question still makes sense. On a call, every key you copy is masked. Off a call, with Pro or the trial, it is masked when you switch to the chat.</p>
+              <p>To put the real key back on Windows, copy the answer after the call and press <kbd>Ctrl+Alt+V</kbd> in your editor. GhostKey forgets a key after 15 minutes. With Pro you can set a longer time.</p>
             </div>
             <div class="talk">
               <p class="me">Why does this fail?<br /><code>curl -u <span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span>:</code></p>
@@ -315,7 +316,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         </details>
           </div>
           <div class="win proofwin">
-            <div class="win-top"><span>Check it yourself</span><b class="on">Read from the running app</b></div>
+            <div class="win-top"><span>Check it yourself</span><b class="on">What the app shows</b></div>
             <dl>
               <div class="big"><dt>Windows network libraries loaded now</dt><dd>none</dd></div>
               <div><dt>Secrets</dt><dd>in memory only</dd></div>
@@ -334,7 +335,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div>
             <h3>Free</h3>
             <p class="price">$0</p>
-            <a class="btn quiet not-win" href="#install">Download</a><a class="btn quiet only-win" href="/download">Download</a>
+            <a class="btn quiet not-win not-mob" href="#install">Download</a><button class="btn quiet only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button><a class="btn quiet only-win" href="/download">Download</a>
             <p>What stays after the trial. Keys in your editor are not covered, and off a call you mask by hand.</p>
             <ul class="ticks">
               <li>Finds secrets on your clipboard, and masks them while you are On Air</li>
@@ -345,13 +346,13 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div class="main">
             <h3>Personal Pro</h3>
             <p class="price">$15 <small>once</small></p>
-            <a class="btn" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener">Buy Personal Pro, $15</a><a class="btn quiet not-win" href="#install">Try it free first</a><a class="btn quiet only-win" href="/download">Try it free first</a>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener">Buy Personal Pro, $15</a><a class="btn quiet not-win not-mob" href="#install">Try it free first</a><button class="btn quiet only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button><a class="btn quiet only-win" href="/download">Try it free first</a>
             <p>For you, on all your devices. All v1.x updates.</p>
             <ul class="ticks">
-              <li>Everything in Free, and it works by itself</li>
+              <li>Everything in Free</li>
               <li>Covers keys in your editor during calls</li>
               <li>Masks keys when you switch to an AI chat or Slack</li>
-              <li>Puts real values back with <kbd>Ctrl+Alt+V</kbd> on Windows</li>
+              <li>Puts real values back with <kbd>Ctrl+Alt+V</kbd> on Windows, and you choose how long it keeps them</li>
             </ul>
           </div>
           <div>
@@ -366,18 +367,19 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             </ul>
           </div>
         </div>
-        <p class="note mid">You pay at Polar, and your key arrives by email. Not for you? <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a>.</p>
+        <p class="note mid">You pay at Polar, and your key arrives by email. Not for you? <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a>. Questions first? <a href="https://apmlabs.dev/contact/">Write to us</a>.</p>
       </section>
 
       <section class="chapter" id="install">
         <h2>Ready before your next call</h2>
-        <div class="tabs os" role="group" aria-label="Your system"><button type="button" data-sys="win" aria-pressed="true">Windows</button><button type="button" data-sys="mac" aria-pressed="false">macOS</button><button type="button" data-sys="linux" aria-pressed="false">Linux</button></div>
-        <ol class="steps">
+        <div class="row only-mob"><button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button></div>
+        <div class="tabs os not-mob" role="group" aria-label="Your system"><button type="button" data-sys="win" aria-pressed="true">Windows</button><button type="button" data-sys="mac" aria-pressed="false">macOS</button><button type="button" data-sys="linux" aria-pressed="false">Linux</button></div>
+        <ol class="steps not-mob">
           <li>
             <h3>Get GhostKey</h3>
-            <div data-for="win"><p>Unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer. <a href="#windows-warning">Not signed yet: check it first</a>.</p><p><a class="btn small" href="/download">Download Windows ZIP</a></p></div>
-            <div data-for="mac"><p>Early build. Run this in Terminal:</p><p><code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code></p><p><button class="btn quiet small" type="button" data-copy="brew-cmd">Copy command</button></p></div>
-            <div data-for="linux"><p>Early build. Get <code>ghostkey-linux-x64.tar.gz</code> from the release page.</p><p><a class="btn small" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Open the release page</a></p></div>
+            <div data-for="win"><p>On Windows, unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer. <a href="#windows-warning">Not signed yet: check it first</a>.</p><p><a class="btn small" href="/download">Download Windows ZIP</a></p></div>
+            <div data-for="mac"><p>Early build for macOS. Run this in Terminal:</p><p><code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code></p><p><button class="btn quiet small" type="button" data-copy="brew-cmd">Copy command</button></p></div>
+            <div data-for="linux"><p>Early build for Linux. Get <code>ghostkey-linux-x64.tar.gz</code> from the release page.</p><p><a class="btn small" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Open the release page</a></p></div>
           </li>
           <li>
             <h3>Connect your editor</h3>
@@ -441,7 +443,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           </details>
           <details>
             <summary>How does GhostKey stop me from leaking secrets into ChatGPT, Claude, or Slack?</summary>
-            <p>GhostKey looks at the active window and the browser tab title, on your computer. AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) get readable names like <code>{{STRIPE_KEY_1}}</code>. While you are On Air, every key you copy is masked, whatever the app. Off a call, localhost and developer tabs are left alone. After the call, on Windows, copy the answer and press <code>Ctrl+Alt+V</code> in your editor to put the real values back.</p>
+            <p>GhostKey looks at the active window and the browser tab title, on your computer. AI chats (Claude, ChatGPT) and messaging apps (Slack, Discord) get readable names like <code>{{STRIPE_KEY_1}}</code>. While you are On Air, every key you copy is masked, whatever the app. Off a call, localhost and developer tabs are left alone. After the call, on Windows, copy the answer and press <code>Ctrl+Alt+V</code> in your editor to put the real values back. This needs Pro or the trial, and GhostKey forgets a key after 15 minutes, unless you set a longer time in Settings.</p>
           </details>
           <details>
             <summary>Can I install GhostKey on macOS with Homebrew?</summary>
@@ -521,6 +523,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
       document.querySelectorAll('[data-sys]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.sys === sys));
       document.querySelectorAll('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== sys; });
     };
+    // A second click on the same link opens the box again.
+    document.querySelectorAll('a[href="#where"]').forEach((a) => a.addEventListener('click', () => { document.getElementById('where').open = true; }));
     document.querySelectorAll('[data-sys]').forEach((b) => b.addEventListener('click', () => pickSystem(b.dataset.sys)));
     const mySystem = (/Mac/.test(navigator.userAgent) ? 'mac' : /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : 'win');
     pickSystem(mySystem);
