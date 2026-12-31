@@ -84,5 +84,7 @@ else if (document.getElementById('in')) {
       timer = setTimeout(() => { $(btn).textContent = label; }, 1600);
     });
   }
-  run();
+  // Starts with the example, so the page shows what it does. The first click selects it, ready to be replaced.
+  $('sample').click();
+  $('in').addEventListener('focus', () => $('in').select(), { once: true });
 }

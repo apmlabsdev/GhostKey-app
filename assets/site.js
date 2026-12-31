@@ -51,10 +51,17 @@ if (/Android|iPhone|iPad|iPod|Mobi/.test(navigator.userAgent) || (/Macintosh/.te
 document.querySelectorAll('.call').forEach((call) => {
   const real = call.querySelector('.real'), box = call.querySelector('.switch input'), range = real?.querySelector('input');
   if (!range) return;
-  const edge = () => matchMedia('(max-width:700px)').matches ? 34 : 57; // where the first key starts in the picture
+  const edge = () => matchMedia('(max-width:700px)').matches ? 46 : 57; // where the first key starts in the picture
   const say = () => range.setAttribute('aria-valuetext', box.checked ? 'Keys hidden' : 'Keys visible');
-  range.addEventListener('input', () => { real.style.setProperty('--at', range.value + '%'); real.classList.add('drag'); box.checked = range.value < edge();  box.dispatchEvent(new Event('drag')); say(); });
-  box.addEventListener('change', () => { real.classList.remove('drag'); real.style.removeProperty('--at'); range.value = box.checked ? 0 : 100; say(); });
+  const set = (value, on) => { real.style.setProperty('--at', value + '%'); real.classList.add('drag'); range.value = value; box.checked = on; say(); };
+  const rest = () => { real.classList.remove('drag'); real.style.removeProperty('--at'); range.value = box.checked ? 0 : 100; say(); };
+  let before;
+  range.addEventListener('pointerdown', () => { before = [range.value, box.checked, real.classList.contains('drag')]; }, { capture: true });
+  range.addEventListener('input', () => { set(range.value, range.value < edge()); call.dispatchEvent(new Event('touched')); });
+  // A finger that only scrolls the page must not move the line.
+  range.addEventListener('pointercancel', () => { if (!before) return; box.checked = before[1]; if (before[2]) set(before[0], before[1]); else rest(); });
+  box.addEventListener('change', rest);
+  call.addEventListener('replay', rest);
 });
 // One round play button over our own video. Without this script the browser's own controls stay.
 document.querySelectorAll('.screenbox video').forEach((film) => {
@@ -87,6 +94,8 @@ if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').mat
 }
 // A link to a section on the same page closes the phone menu.
 document.getElementById('nav')?.addEventListener('click', (e) => { if (e.target.closest('a') && e.currentTarget.matches('[popover]') && e.currentTarget.hidePopover) try { e.currentTarget.hidePopover(); } catch { /* not open */ } });
+// The open phone menu closes when the window becomes wide.
+matchMedia('(min-width:861px)').addEventListener('change', (e) => { const nav = document.getElementById('nav'); if (e.matches && nav?.matches(':popover-open')) nav.hidePopover(); });
 // Sections below the first screen fade in once. Without this script, everything is simply visible.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm && 'IntersectionObserver' in window) {
@@ -107,15 +116,17 @@ if (!calm && 'IntersectionObserver' in window) {
     if (!box) return;
     let timer, played = false;
     const stop = () => { clearTimeout(timer); say?.setAttribute('aria-live', 'polite'); };
-    ['change', 'drag'].forEach((type) => box.addEventListener(type, () => { played = true; stop(); }));
+    box.addEventListener('change', () => { played = true; stop(); });
+    call.addEventListener('touched', () => { played = true; stop(); });
     const watch = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || played) return;
       played = true;
       watch.disconnect();
       say?.setAttribute('aria-live', 'off');
       call.classList.add('live');
-      box.checked = false;
-      timer = setTimeout(() => { box.checked = true; stop(); }, 2100);
+      const turn = (on) => { box.checked = on; call.dispatchEvent(new Event('replay')); };
+      turn(false);
+      timer = setTimeout(() => { turn(true); stop(); }, 2300);
     }, { threshold: .5 });
     watch.observe(call);
   });
