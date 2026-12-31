@@ -693,3 +693,7 @@ a.film { text-decoration:none; } #how > div.video { margin-top:var(--gap); borde
 #install > .row { justify-content:center; }
 @media (max-width:700px) { .code .tail { display:none; } .code .env { font-size:12.5px; } .see .env > div:not(.tabbar) > span { font-size:11.5px; } .editors { gap:2px 22px; } .editors li { padding:4px 0; font-size:16px; } }
 @media (max-width:380px) { .env > div[data-n], .env > div[data-n] > span, .see .env > div:not(.tabbar) > span, .products .env > div:not(.tabbar) > span { white-space:normal; overflow-wrap:anywhere; } .env .mask, .env .key { white-space:normal; } .offer { font-size:13px; gap:8px; padding-inline:8px; } }
+/* Last check */
+a.film > img { height:94%; translate:0 -50%; } a.film:hover > img { translate:0 -53%; }
+[data-paper] .reads { grid-template-columns:minmax(0,1fr); } @media (min-width:701px) { [data-paper] .reads > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; } [data-paper] .reads h3 { grid-column:1/-1; } }
+@media (max-width:700px) { a.film > img { right:2px; top:14px; height:60%; translate:none; } a.film:hover > img { translate:0 -5px; } }
