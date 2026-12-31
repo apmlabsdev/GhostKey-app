@@ -105,7 +105,7 @@ if (!calm && 'IntersectionObserver' in window) {
     // Also the ones a fast scroll jumped over.
     document.querySelectorAll('.later:not(.seen)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * .92) show(el); });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.products > *, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .close, .sorts > *, .kit > a, .reads > *, .inboxes > *, .log article, :not(.rest) > .faq').forEach((el) => {
+  document.querySelectorAll('.products > *, .end > .boo, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .close, .sorts > *, .kit > a, .reads > *, .inboxes > *, .log article, :not(.rest) > .faq').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('later');
     seen.observe(el);
@@ -125,9 +125,8 @@ if (!calm && 'IntersectionObserver' in window) {
       say?.setAttribute('aria-live', 'off');
       call.classList.add('live');
       const turn = (on) => { box.checked = on; call.dispatchEvent(new Event('replay')); };
-      turn(false);
-      timer = setTimeout(() => { turn(true); stop(); }, 2300);
-    }, { threshold: .5 });
+      timer = setTimeout(() => { turn(false); timer = setTimeout(() => { turn(true); stop(); }, 2300); }, 900);
+    }, { threshold: .2 });
     watch.observe(call);
   });
 }

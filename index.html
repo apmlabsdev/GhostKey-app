@@ -24,7 +24,7 @@
     })();
   </script>
   <title>GhostKey | Hide API keys while screen sharing</title>
-  <meta name="description" content="Mask common API keys in VS Code, Cursor and other editors during screen sharing. GhostKey runs offline. Try Pro for 14 days or buy Personal Pro for $15 once." />
+  <meta name="description" content="Mask common API keys in VS Code, Cursor and other editors during screen sharing. GhostKey runs offline. Try Pro for 14 days or pay once for Personal Pro." />
   <meta name="theme-color" content="#09090b" />
   <meta name="msvalidate.01" content="164BC2FEB1389E7E41E1610CB9C02FCB" />
   <link rel="canonical" href="https://ghostkey.apmlabs.dev/" />
@@ -222,10 +222,10 @@
           <div class="row">
             <a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a>
             <button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button>
-            <a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy GhostKey Personal Pro for $15 once at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a>
+            <a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a>
           </div>
           <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li><a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a></li><li class="only-win plain"><a href="#windows-warning">Not signed yet: check the file</a></li></ul>
-          <p class="note only-mob">GhostKey runs on computers. <a href="mailto:?subject=GhostKey%2C%2014-day%20trial&amp;body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fghostkey.apmlabs.dev%2F%23install">Email yourself the link</a></p>
+          <p class="note only-mob">GhostKey runs on computers.</p>
         </div>
       </section>
 
@@ -236,10 +236,11 @@
           <div class="win-top"><span>.env.production, on a call</span><b class="on">Keys hidden</b><b class="off">Keys visible</b></div>
           <div class="stage">
             <div class="real">
-              <div><img src="/assets/editor-off.webp" alt="A .env file in VS Code. A Stripe key and an Anthropic key are readable." width="940" height="250" fetchpriority="high" /><div class="lines"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="key">sk_live_51NxYzAbCd…</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="key">sk-ant-api03-9kLm…</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
-              <div class="over"><img src="/assets/editor-on.webp" alt="The same file with GhostKey On Air. Each key is covered by its name, such as {{STRIPE_KEY_1}}." width="940" height="250" fetchpriority="high" /><div class="lines"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="mask">██ {{STRIPE_KEY_1}}</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="mask">██ {{ANTHROPIC_KEY_1}}</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
+              <span class="sr slim-only">A .env file with a Stripe key and an Anthropic key. The switch covers them with names.</span>
+              <div><img src="/assets/editor-off.webp" alt="A .env file in VS Code. A Stripe key and an Anthropic key are readable." width="940" height="250" fetchpriority="high" /><div class="lines" aria-hidden="true"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="key">sk_live_51NxYzAbCd…</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="key">sk-ant-api03-9kLm…</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
+              <div class="over"><img src="/assets/editor-on.webp" alt="The same file with GhostKey On Air. Each key is covered by its name, such as {{STRIPE_KEY_1}}." width="940" height="250" fetchpriority="high" /><div class="lines" aria-hidden="true"><div><i>PORT</i>=4000</div><div><i>STRIPE_SECRET_KEY</i>=<s class="mask">██ {{STRIPE_KEY_1}}</s></div><div><i>ANTHROPIC_API_KEY</i>=<s class="mask">██ {{ANTHROPIC_KEY_1}}</s></div><div><i>RETRY_LIMIT</i>=3</div></div></div>
               <span class="tag off" aria-hidden="true">Without GhostKey</span>
-              <span class="line" aria-hidden="true"><i>&#8596;</i></span>
+              <span class="line" aria-hidden="true"><i>&#8596;<b>Drag to compare</b></i></span>
               <input type="range" min="0" max="100" value="0" aria-label="Uncover the keys" aria-valuetext="Keys hidden" />
             </div>
             <div class="faces on" id="calm" aria-hidden="true"></div>
@@ -253,6 +254,7 @@
         </div>
         </div>
         <ul class="editors" aria-label="Works in"><li>VS Code</li><li>Cursor</li><li>Windsurf</li><li>JetBrains</li><li>Visual Studio</li><li>Neovim</li></ul>
+        <p class="auto"><b>Starts by itself on Windows</b> with Zoom, OBS and Loom, and when Teams, Discord or Google Meet uses your microphone.</p>
         <p class="note mid">Made for Windows first, with early macOS and Linux builds. <a href="#where">What works where</a><br /><a href="#watch">Watch the 80-second demo</a></p>
       </section>
 
@@ -297,7 +299,7 @@ curl -u sk_live_51NxYzQ9a7:</textarea>
               <div class="me"><small>What the chat gets</small><code id="chat-out">Why does this fail?
 curl -u <span class="mask">{{STRIPE_KEY_1}}</span>:</code></div>
               <p class="ai" id="chat-reply">You are missing the address. Add api.stripe.com after {{STRIPE_KEY_1}}:</p>
-              <small class="how-it">Runs in this tab, and your text is not sent. The app knows more kinds of keys than this demo.</small>
+              <small class="how-it">Runs in this tab, and your text is not sent. This demo is simpler than the app, so results can differ.</small>
             </div>
           </article>
 
@@ -352,7 +354,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         </div>
         <div class="facts maker">
           <div><h3>Who makes it</h3><p>APM Labs, a small independent studio. The code of our app <a href="https://github.com/apmlabsdev/usual">Usual</a> is public. Write to us at <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a>.</p></div>
-          <div><h3>Is the file safe?</h3><p>The Windows ZIP is not signed yet, so check it first: <a href="https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3" target="_blank" rel="noopener">VirusTotal scan (v0.4.0)</a>, <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>.</p></div>
+          <div><h3>Is the file safe?</h3><p>The Windows ZIP is not signed yet, so Windows may say that the publisher is unknown. Check it before you open it: <a href="https://www.virustotal.com/gui/file/e0a9c3d854060f38330aad566db15af4ee6837d3fd9da7515d8f64ba4284e5c3" target="_blank" rel="noopener">VirusTotal scan (v0.4.0)</a>, <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>.</p></div>
           <div><h3>If you do not like it</h3><p>The trial needs no card. If you buy, Polar takes the payment, and you have a <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a>.</p></div>
         </div>
       </section>
@@ -365,7 +367,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <h3>Free</h3>
             <p class="price">$0</p>
             <a class="btn quiet not-win not-mob" href="#install">Download</a><button class="btn quiet only-mob send-link" type="button" aria-live="polite">Send to my computer</button><a class="btn quiet only-win" href="/download">Download</a>
-            <p>Masks copied keys while you are On Air. This stays after the trial. Keys in your editor need Pro. Off a call you mask by hand, or turn on masking for every copy.</p>
+            <p>Stays after the trial. Masks the keys you copy on a call. Pro adds your editor, AI chats off a call, and real values back.</p>
             <details class="more incl" open><summary>What you get</summary>
             <ul class="ticks">
               <li>Finds secrets on your clipboard, and masks them while you are On Air</li>
@@ -472,7 +474,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <a href="/api-key-formats"><div class="pic which" aria-hidden="true"><div><code>AKIA</code>AWS access key ID</div><div><code>ghp_</code>GitHub token</div><div><code>sk-ant-</code>Anthropic key</div></div><h3>Which API key is this?</h3><p>Type the first characters to see where a key comes from, and if it is secret.</p></a>
         </div>
         <div class="more-links">
-          <a class="slim" href="/mask">Mask keys in a text</a><a class="slim" href="/har-cleaner">Clean a HAR file</a><a class="slim" href="https://play.apmlabs.dev/play">Play Spot the Leak</a>
+          <a class="slim" href="/mask">Mask keys in a text</a><a class="slim" href="/har-cleaner">Clean a HAR file</a><a class="slim" href="https://apmlabs.dev/#free">All free tools</a>
           <a href="/leaked-api-key">Respond to a leaked key</a><a href="/hide-env-from-claude-code">Protect .env from AI tools</a><a href="/hide-env-while-screen-sharing">Hide .env on calls</a>
         </div>
         <a class="scene game" href="https://play.apmlabs.dev/play">
@@ -531,9 +533,9 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
 
       <section class="end">
         <div class="sky" aria-hidden="true"></div>
-        <img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" />
+        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><span><s class="key">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
         <h2>Try it on your next call.</h2>
-        <div class="row"><button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button><a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a><a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy GhostKey Personal Pro for $15 once at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a></div>
+        <div class="row"><button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button><a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a><a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a></div>
         <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li>14-day refund</li></ul>
       </section>
     </main>
@@ -592,7 +594,8 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
     document.querySelectorAll('.spot, #pricing, #install > .row, .end, .foot').forEach((el) => dockWatch.observe(el));
 
     // On a phone the lists of the two side plans start closed.
-    if (matchMedia('(max-width:700px)').matches) document.querySelectorAll('.incl').forEach((d) => { d.open = false; });
+    const slim = matchMedia('(max-width:700px)'), fold = () => document.querySelectorAll('.incl').forEach((d) => { d.open = !slim.matches; });
+    slim.addEventListener('change', fold); fold();
 
     const snippets = {
       win: document.getElementById('proof-code').textContent,
