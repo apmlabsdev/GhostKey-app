@@ -158,8 +158,10 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="demo">
-        <div>
+      <section class="spot">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" fetchpriority="high" /><span>{{STRIPE_KEY_1}}</span><span>{{OPENAI_KEY_1}}</span><span>{{DB_CREDS_1}}</span></div>
+        <div class="say-it">
           <h1>Hide API&nbsp;keys while screen sharing.</h1>
           <p class="lead">GhostKey covers common API keys in your editor and clipboard. It runs on your computer and has no network code.</p>
           <div class="row">
@@ -171,6 +173,10 @@
           <div class="plans"><span>Trial: no card, no account. Pro: pay once, with a <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a>.</span> <a href="#pricing">Compare plans</a></div>
           <div class="team-offer"><a class="team-link" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack, $49</a> (5 people)</div>
         </div>
+      </section>
+
+      <section class="see" id="demo">
+        <h2>Flip the switch. See what the call sees.</h2>
 
         <div class="win call">
           <div class="win-top"><span>Screen share demo</span><b class="on">Keys masked</b><b class="off">Keys visible</b></div>
@@ -201,8 +207,8 @@
       <div class="platform-info">
         <p class="note">Works in VS Code, Cursor, Windsurf, JetBrains, Visual Studio and Neovim. Made for Windows first, with early macOS and Linux builds. <a class="only-mob" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></p>
       </div>
-        <h2>GhostKey plans</h2>
-        <p class="lead">Try Pro for 14 days. No card or subscription.</p>
+        <h2 class="mid">GhostKey plans</h2>
+        <p class="lead mid">Try Pro for 14 days. No card or subscription.</p>
         <div class="tiers">
           <div>
             <h3>Free</h3>
@@ -443,6 +449,13 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <div class="row"><a class="btn quiet" href="https://play.apmlabs.dev/play">Play in the browser</a></div>
         </div>
         <a class="crowd" id="crowd" href="https://play.apmlabs.dev/play" tabindex="-1" aria-hidden="true"></a>
+      </section>
+      <section class="end">
+        <div class="sky" aria-hidden="true"></div>
+        <img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" />
+        <h2>Try it on your next call.</h2>
+        <p class="lead">Free for 14 days, without a card or an account.</p>
+        <div class="row"><a class="btn not-win" href="#install">See how to install it</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a></div>
       </section>
     </main>
 
