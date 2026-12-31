@@ -36,6 +36,7 @@ document.querySelectorAll('.split input[type=range]').forEach((range) => {
 });
 // Desktop programs on a phone: send the page to the computer instead of opening a download.
 if (/Android|iPhone|iPad|iPod|Mobi/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.querySelectorAll('[data-desk]').forEach((a) => {
+  if (a.closest('.gets')) return a.remove(); // the first screen already has the send button
   a.textContent = a.dataset.label || 'Send to my computer';
   a.setAttribute('aria-live', 'polite');
   a.addEventListener('click', async (e) => {
@@ -54,7 +55,7 @@ document.querySelectorAll('.call').forEach((call) => {
   if (!range) return;
   const edge = () => matchMedia('(max-width:700px)').matches ? 46 : 25; // where the first key starts in the picture
   const pics = real.querySelectorAll('img');
-  const say = () => { range.setAttribute('aria-valuetext', box.checked ? 'Keys hidden' : 'Keys visible'); pics.forEach((p, i) => p.setAttribute('aria-hidden', box.checked === !i)); };
+  const say = () => { range.setAttribute('aria-valuetext', `${range.value}% uncovered, keys ${box.checked ? 'hidden' : 'visible'}`); real.classList.toggle('low', range.value < 24); pics.forEach((p, i) => p.setAttribute('aria-hidden', box.checked === !i)); };
   const set = (value, on) => { real.style.setProperty('--at', value + '%'); real.classList.add('drag'); range.value = value; box.checked = on; say(); };
   const rest = () => { real.classList.remove('drag'); real.style.removeProperty('--at'); range.value = box.checked ? 0 : 100; say(); };
   let before;

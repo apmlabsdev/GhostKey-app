@@ -3,7 +3,7 @@ const assert = require('node:assert'), { mask, restore } = require('../assets/ma
 const k = 'sk_' + 'live_51NxYzQ9aBcDeFgH9K2a';
 const both = mask(`A=${k}\nB=${k}\nC=sk_` + 'test_1234567890abcdef');
 assert.equal(both.text, 'A={{STRIPE_KEY_1}}\nB={{STRIPE_KEY_1}}\nC={{STRIPE_KEY_2}}'); // same value, same name
-assert.equal(mask('postgres://admin:p9xK7vQ2@db:5432/app').text, 'postgres://admin:{{PASSWORD_1}}@db:5432/app');
+assert.equal(mask('postgres://admin:p9xK7vQ2@db:5432/app').text, 'postgres://{{DB_CREDS_1}}@db:5432/app');
 assert.equal(mask('PASSWORD="two words"').text, 'PASSWORD="{{SECRET_1}}"');
 assert.equal(mask('{"apiKey": "abc123def"}').text, '{"apiKey": "{{SECRET_1}}"}');
 assert.equal(mask('Authorization: Bearer abcdefghijklmnop1234').text, 'Authorization: Bearer {{BEARER_TOKEN_1}}');

@@ -145,10 +145,18 @@
         },
         {
           "@type": "Question",
+          "name": "Why not a free editor extension?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An extension covers one editor. GhostKey covers six editor families, masks the keys you copy into Slack or an AI chat, and on Windows goes On Air by itself when a call starts, while it is running."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover about 30 kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk."
+            "text": "On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover about 30 kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk. Covering the editor needs Pro or the 14-day trial."
           }
         },
         {
@@ -215,7 +223,7 @@
     <main id="main">
       <section class="spot">
         <div class="sky" aria-hidden="true"></div>
-        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" fetchpriority="high" /><span><s class="key">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
+        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" fetchpriority="high" /><span><s class="key">sk_live_51NxYz…</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR…</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
         <div class="say-it">
           <h1>Hide <span class="ink">API&nbsp;keys</span> while screen sharing.</h1>
           <p class="lead">GhostKey turns the keys in your editor and clipboard into names, on calls and streams. It has no network code.</p>
@@ -224,7 +232,7 @@
             <button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button>
             <a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a>
           </div>
-          <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li><a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a></li><li class="only-win plain"><a href="#windows-warning">Not signed yet: check the file</a></li></ul>
+          <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li><a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a></li></ul>
           <p class="note only-mob">GhostKey does not run on phones.</p>
         </div>
       </section>
@@ -255,7 +263,7 @@
         </div>
         <ul class="editors" aria-label="Works in"><li>VS Code</li><li>Cursor</li><li>Windsurf</li><li>JetBrains</li><li>Visual Studio</li><li>Neovim</li></ul>
         <p class="auto"><b>Goes On Air by itself</b> on Windows while GhostKey is running: when Zoom, OBS or Loom is open, or Teams, Discord or Google Meet uses your microphone.</p>
-        <p class="note mid">Windows first, with early macOS and Linux builds. <a href="#where">What works where</a><span class="wide-only"><a href="#watch">Watch the 80-second demo</a></span></p>
+        <p class="note mid">Windows first, with early macOS and Linux builds. <a href="#where">What works where</a><span class="wide-only"><a href="#watch">Watch the 80-second demo</a></span><span class="wide-only only-win"><a href="#windows-warning">Not signed yet: check the file</a></span></p>
       </section>
 
       <section class="chapter" id="how">
@@ -293,8 +301,8 @@
               <div class="ask" hidden>
                 <label for="chat-in">Your message. Change it, or paste your own.</label>
                 <textarea id="chat-in" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off">Why does this fail?
-curl -u sk_live_51NxYzQ9a7:</textarea>
-                <div class="chips" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-r="You are missing the address. Add api.stripe.com after {{STRIPE_KEY_1}}:" data-t="Why does this fail?&#10;curl -u sk_live_51NxYzQ9a7:">Stripe key</button><button type="button" aria-pressed="false" data-r="Yes. {{PASSWORD_1}} is in the right place, before the @." data-t="Is this address right?&#10;postgres://admin:p9xK7vQ2@db:5432/app">Database</button><button type="button" aria-pressed="false" data-r="Looks fine. {{OPENAI_KEY_1}} and the port are set." data-t="Is this file complete?&#10;OPENAI_API_KEY=sk-proj-8vQpR2mT4xYz&#10;PORT=4000">.env file</button></div>
+curl -u sk_live&#95;51NxYzQ9aBcDeFgH9K2a:</textarea>
+                <div class="chips" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-r="You are missing the address. Add api.stripe.com after {{STRIPE_KEY_1}}:" data-t="Why does this fail?&#10;curl -u sk_live&#95;51NxYzQ9aBcDeFgH9K2a:">Stripe key</button><button type="button" aria-pressed="false" data-r="Yes. {{DB_CREDS_1}} is in the right place, before the @." data-t="Is this address right?&#10;postgres://admin:p9xK7vQ2@db:5432/app">Database</button><button type="button" aria-pressed="false" data-r="Looks fine. {{OPENAI_KEY_1}} and the port are set." data-t="Is this file complete?&#10;OPENAI_API_KEY=sk-proj&#45;8vQpR2mT4xYzK7nB3wLd9sGh&#10;PORT=4000">.env file</button></div>
               </div>
               <div class="me"><small>What the chat gets</small><code id="chat-out">Why does this fail?
 curl -u <span class="mask">{{STRIPE_KEY_1}}</span>:</code></div>
@@ -426,7 +434,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <li>
             <h3>Go On Air</h3>
             <p>Open a file with a key in it and click Go On Air on the Vault page. You should see a name instead of the key.</p>
-            <p class="proofline"><code>STRIPE_KEY=</code><span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYz</s><s class="mask"><span aria-hidden="true">██ </span>{{STRIPE_KEY_1}}</s></span></p>
+            <p class="proofline"><code>STRIPE_KEY=</code><span class="swap"><s class="key" aria-hidden="true">sk_live_51NxYz…</s><s class="mask"><span aria-hidden="true">██ </span>{{STRIPE_KEY_1}}</s></span></p>
           </li>
         </ol>
         <div class="folds">
@@ -508,11 +516,15 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <summary>What can it miss?</summary>
             <p>Emails, card numbers, passwords that are short or have no digit, and keys without a known format or a telling name. Keys in the terminal or in a chat panel stay visible. Close those before you share, and try it on a test call first.</p>
           </details>
+          <details>
+            <summary>Why not a free editor extension?</summary>
+            <p>An extension covers one editor. GhostKey covers six editor families, masks the keys you copy into Slack or an AI chat, and on Windows goes On Air by itself when a call starts, while it is running.</p>
+          </details>
         </div>
         <details class="more rest"><summary>More questions</summary><div class="faq">
           <details>
             <summary>How do I hide API keys in VS Code, Cursor, or JetBrains while screen sharing?</summary>
-            <p>On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover about 30 kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk.</p>
+            <p>On Windows, GhostKey starts its editor shield (On-Air) by itself when OBS, Zoom, or Loom is open, and while Microsoft Teams, Discord, or a browser call such as Google Meet uses your microphone. If you join without a microphone, turn it on with one click. Its editor companions then cover about 30 kinds of secrets, such as Stripe, OpenAI and AWS keys, in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio, and Neovim without changing the file on your disk. Covering the editor needs Pro or the 14-day trial.</p>
           </details>
           <details>
             <summary>Can I install GhostKey on macOS with Homebrew?</summary>
@@ -535,7 +547,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
 
       <section class="end">
         <div class="sky" aria-hidden="true"></div>
-        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><span><s class="key">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
+        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><span><s class="key">sk_live_51NxYz…</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR…</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
         <h2>Try it on your next call.</h2>
         <div class="row"><button class="btn only-mob send-link" type="button" aria-live="polite">Send the trial to my computer</button><a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a><a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a></div>
         <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li>14-day refund</li></ul>

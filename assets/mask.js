@@ -15,6 +15,7 @@ const RULES = [
   ['HF_TOKEN', /\bhf_[A-Za-z0-9]{20,}/g],
   ['SENDGRID_KEY', /\bSG\.[\w-]{16,}\.[\w-]{16,}/g],
   ['JWT', /\beyJ[\w-]{8,}\.eyJ[\w-]{8,}\.[\w-]*/g],
+  ['DB_CREDS', /(\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?|mssql):\/\/)([^/\s@'"]+:[^/\s'"]+)(?=@)/gi],
   ['PASSWORD', /(\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@'"]*:)([^\s'"/]+)(?=@)/gi],
   ['BEARER_TOKEN', /(\bBearer\s+)([\w.~+/=-]{16,})/gi],
   ['SECRET', /([\w.-]*(?:secret|token|passw(?:or)?d|pwd|api[_-]?key|private[_-]?key|access[_-]?key|credential)[\w.-]*["']?\s*[:=]\s*)("[^"\n]{4,}"|'[^'\n]{4,}'|[^\s"',;]{6,})/gi],

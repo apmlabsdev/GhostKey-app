@@ -29,9 +29,9 @@
     undo.push(() => strip.remove());
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    if (left() <= 0) return;
-    document.querySelectorAll(`a[href*="${PRO}"]`).forEach((a) => {
+  // Runs while the page is still being read, so the price never pushes the buttons down after they are drawn.
+  const show = (all) => document.querySelectorAll(`a[href*="${PRO}"]:not([href*="discount_code"])`).forEach((a) => {
+      if (!all && !a.closest('.row, .main')?.nextElementSibling) return; // not read to its end yet
       const href = a.href, label = a.getAttribute('aria-label');
       a.href = `${href}?discount_code=${CODE}`;
       undo.push(() => { a.href = href; if (label) a.setAttribute('aria-label', label); });
@@ -42,7 +42,13 @@
         change(price, `${PRICE} <small>once</small>`);
         add(price, 'afterend', `Half price until ${UNTIL}. Start the free trial today, and buy before then if you like it.`);
       } else add(a.closest('.row'), 'beforebegin', `<span class="price">${PRICE.replace(' <span class="cut"', ' <small class="once">once</small> <span class="cut"')}</span><span>${bar ? `Until ${UNTIL}` : ends}</span>`);
-    });
+  });
+  const reading = new MutationObserver(() => show(false));
+  reading.observe(document, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', () => {
+    reading.disconnect();
+    if (left() <= 0) return;
+    show(true);
     const data = document.querySelector('script[type="application/ld+json"]');
     if (data?.textContent.includes('"price": "15"')) change(data, data.innerHTML.replace('"price": "15"', '"price": "7.50",\n          "priceValidUntil": "2027-01-07"'));
     const tick = setInterval(() => {
