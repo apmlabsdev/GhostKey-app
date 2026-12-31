@@ -854,3 +854,5 @@ main:has(.boxes,.studio) > .page-head { text-align:center; } main:has(.boxes,.st
 @media (min-width:861px) and (max-height:860px) { .boo { height:88px; } .spot .boo span:nth-of-type(3) { display:none; } .end .boo { height:190px; } .spot .lead { margin-top:8px; } .spot .promise { margin-top:10px; } }
 @media (max-width:960px) { .pair.scene > .screenbox .play, .pair.scene > .video:not(.film) > span { position:static; display:flex; justify-content:center; width:100%; margin-top:16px; translate:none; } .pair.scene > .video:not(.film) { aspect-ratio:auto; height:auto; overflow:visible; } }
 @media (max-width:700px) { .products .split .grip { top:90%; } }
+@media (min-width:961px) { [data-paper] .pair.scene:has(.play,.video > span) > div:first-child { align-self:end; margin-bottom:84px; padding-bottom:0; } }
+@media (max-width:700px) { .offer .cut { display:inline-block; margin-right:4px; } .offer .name { display:none; } }

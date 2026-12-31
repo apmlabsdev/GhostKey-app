@@ -24,7 +24,7 @@
   if (bar) {
     const strip = document.createElement('aside');
     strip.className = 'offer'; strip.setAttribute('aria-label', 'Offer');
-    strip.innerHTML = `<span><b class="cut">50% off</b> <b>GhostKey Pro: <s>$15</s> $7.50</b></span><span>${ends}</span><a href="/#pricing">See the offer</a>`;
+    strip.innerHTML = `<span><b class="cut">50% off</b> <b><span class="name">GhostKey Pro: </span><s>$15</s> $7.50</b></span><span>${ends}</span><a href="/#pricing">See the offer</a>`;
     document.currentScript.after(strip);
     undo.push(() => strip.remove());
   }
