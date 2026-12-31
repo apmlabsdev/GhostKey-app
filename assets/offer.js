@@ -13,6 +13,7 @@
     return `${Math.floor(s / 86400)}d ${two(Math.floor(s / 3600) % 24)}h ${two(Math.floor(s / 60) % 60)}m ${two(s % 60)}s`;
   };
   const ends = `<span class="sr">Ends ${UNTIL}.</span><span aria-hidden="true">Ends in <span class="clock">${clock()}</span></span>`;
+  const PRICE = '<s><span class="sr">Regular price </span>$15</s> <span class="sr">Now </span>$7.50 <span class="cut">50% off</span>';
   const undo = [];
   const change = (el, html) => { const old = el.innerHTML; el.innerHTML = html; undo.push(() => { el.innerHTML = old; }); };
   const add = (el, where, html) => {
@@ -23,7 +24,7 @@
   if (bar) {
     const strip = document.createElement('aside');
     strip.className = 'offer'; strip.setAttribute('aria-label', 'Offer');
-    strip.innerHTML = `<span><b>GhostKey Pro is $7.50</b> instead of $15</span><span>${ends}</span><a href="/#pricing">See the offer</a>`;
+    strip.innerHTML = `<span><b class="cut">50% off</b> <b>GhostKey Pro: <s>$15</s> $7.50</b></span><span>${ends}</span><a href="/#pricing">See the offer</a>`;
     document.currentScript.after(strip);
     undo.push(() => strip.remove());
   }
@@ -38,9 +39,9 @@
       change(a, a.innerHTML.replace('$15', '$7.50'));
       const price = a.closest('.main')?.querySelector('.price');
       if (price) {
-        change(price, '<s><span class="sr">Regular price </span>$15</s> $7.50 <small>once</small>');
+        change(price, `${PRICE} <small>once</small>`);
         add(price, 'afterend', `Half price until ${UNTIL}. Start the free trial today, and buy before then if you like it.`);
-      } else add(a.closest('.row'), 'afterend', bar ? `Half price until ${UNTIL}.` : `Half price, $7.50 instead of $15. ${ends}`);
+      } else add(a.closest('.row'), 'beforebegin', `<span class="price">${PRICE}</span><span>${bar ? `Until ${UNTIL}` : ends}</span>`);
     });
     const tick = setInterval(() => {
       if (left() <= 0) { clearInterval(tick); undo.reverse().forEach((f) => f()); return; }

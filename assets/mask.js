@@ -63,7 +63,7 @@ else if (document.getElementById('in')) {
     }));
     const n = last.names.size, typed = $('in').value.trim();
     $('count').textContent = !typed ? 'Nothing here yet.' : n ? `${n} ${n === 1 ? 'secret' : 'secrets'} masked. Read the text once before you send it.` : 'No known secret format found. Read the text yourself before you send it.';
-    $('copy').disabled = !typed;
+    $('copy').disabled = !typed; $('app').hidden = !n;
     back();
   };
   const back = () => { $('restored').textContent = restore($('reply').value, last.names); $('copy-back').disabled = !$('reply').value; };

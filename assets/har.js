@@ -54,7 +54,7 @@ else {
   const run = () => {
     result = null;
     try { result = cleanHar(source, $('bodies').checked, mask); } catch { /* said below */ }
-    $('save').disabled = !result;
+    $('save').disabled = $('app').hidden = !result;
     $('status').textContent = result ? `Cleaned ${count(result.requests, 'request', 'requests')} in ${name}.` : 'This does not look like a HAR file. Save it again from the Network tab of your browser.';
     const s = result?.stats, lines = !s ? [] : [
       [s.cookies, 'cookie', 'cookies'], [s.headers, 'sign-in or session header', 'sign-in and session headers'], [s.values, 'value named like a secret, in links and forms', 'values named like a secret, in links and forms'],
@@ -68,7 +68,7 @@ else {
     if (!file) return;
     const request = ++latestRead;
     source = result = null;
-    $('save').disabled = true;
+    $('save').disabled = $('app').hidden = true;
     $('found').replaceChildren();
     $('status').textContent = 'Reading the file...';
     try {
