@@ -32,29 +32,37 @@
       "dateModified": "2026-12-29",
       "mainEntityOfPage": "https://ghostkey.apmlabs.dev/leaked-api-key",
       "image": "https://ghostkey.apmlabs.dev/assets/og-card.png",
-      "author": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" },
-      "publisher": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" }
+      "author": {
+        "@type": "Organization",
+        "name": "APM Labs",
+        "url": "https://apmlabs.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "APM Labs",
+        "url": "https://apmlabs.dev/"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "APM Labs", "item": "https://apmlabs.dev/" },
-        { "@type": "ListItem", "position": 2, "name": "GhostKey", "item": "https://ghostkey.apmlabs.dev/" },
-        { "@type": "ListItem", "position": 3, "name": "Leaked an API Key? First 10 Minutes", "item": "https://ghostkey.apmlabs.dev/leaked-api-key" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
         {
-          "@type": "Question",
-          "name": "Is deleting a GitHub commit enough after pushing an API key?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Automated scanners monitor public pushes in seconds and older commits remain in history. Always revoke the key at the provider first, then audit logs for unauthorized usage." }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "APM Labs",
+          "item": "https://apmlabs.dev/"
         },
         {
-          "@type": "Question",
-          "name": "What should I check after revoking a leaked AWS or GitHub key?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Check for persistence left behind: new IAM users, access keys, or instances across regions in AWS CloudTrail, and new deploy keys or security log events in GitHub." }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GhostKey",
+          "item": "https://ghostkey.apmlabs.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Leaked an API Key? First 10 Minutes",
+          "item": "https://ghostkey.apmlabs.dev/leaked-api-key"
         }
       ]
     }

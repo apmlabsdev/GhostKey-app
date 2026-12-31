@@ -32,29 +32,37 @@
       "dateModified": "2026-12-29",
       "mainEntityOfPage": "https://ghostkey.apmlabs.dev/hide-env-from-claude-code",
       "image": "https://ghostkey.apmlabs.dev/assets/og-card.png",
-      "author": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" },
-      "publisher": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" }
+      "author": {
+        "@type": "Organization",
+        "name": "APM Labs",
+        "url": "https://apmlabs.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "APM Labs",
+        "url": "https://apmlabs.dev/"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "APM Labs", "item": "https://apmlabs.dev/" },
-        { "@type": "ListItem", "position": 2, "name": "GhostKey", "item": "https://ghostkey.apmlabs.dev/" },
-        { "@type": "ListItem", "position": 3, "name": "Hide .env From Claude Code and Cursor", "item": "https://ghostkey.apmlabs.dev/hide-env-from-claude-code" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
         {
-          "@type": "Question",
-          "name": "Does Claude Code read .claudeignore?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Claude Code does not read .claudeignore. Add Read(./.env) and Read(./.env.*) under permissions.deny in .claude/settings.json instead." }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "APM Labs",
+          "item": "https://apmlabs.dev/"
         },
         {
-          "@type": "Question",
-          "name": "Does .gitignore stop Claude Code or Cursor from reading .env?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. .gitignore keeps .env out of Git commits, not off your disk. AI agents and shell commands running as your user can still open the file unless blocked by deny rules or sandboxing." }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GhostKey",
+          "item": "https://ghostkey.apmlabs.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hide .env From Claude Code and Cursor",
+          "item": "https://ghostkey.apmlabs.dev/hide-env-from-claude-code"
         }
       ]
     }

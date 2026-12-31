@@ -1,7 +1,8 @@
 // Shared by apm-labs-site and GhostKey-app: change both.
 document.addEventListener('click', async (e) => {
-  const video = e.target.closest('button.video');
+  const video = e.target.closest('.video[data-yt]');
   if (video) {
+    e.preventDefault();
     const box = document.createElement('div');
     box.className = 'video';
     box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${video.dataset.yt}?rel=0&autoplay=1" title="${video.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
