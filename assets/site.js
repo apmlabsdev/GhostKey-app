@@ -42,7 +42,7 @@ if (!calm && 'IntersectionObserver' in window) {
     // Also the ones a fast scroll jumped over.
     document.querySelectorAll('.later:not(.seen)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * .92) show(el); });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.products > *, .block > h2, .block > .lead, .pair, .facts > *, .tiers, .kit > a, .reads > *, .inboxes > *, .log article, .faq').forEach((el) => {
+  document.querySelectorAll('.products > *, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .kit > a, .reads > *, .inboxes > *, .log article, .faq').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('later');
     seen.observe(el);

@@ -108,6 +108,30 @@
               "@type": "Answer",
               "text": "Yes. macOS Apple Silicon and Intel users can install GhostKey via Homebrew with: brew install --cask apmlabsdev/tap/ghostkey. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, covering other windows, and hiding its own window are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when the 14 days end?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing is charged, because there is no card. GhostKey keeps finding secrets on your clipboard, and on Windows you can still paste them masked with Ctrl+Shift+V. It stops covering keys in your editor and stops masking by itself, until you add a Pro license."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Windows show a warning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GhostKey is not signed yet, so Windows cannot confirm who made it. Check the file first: compare its checksum and read the VirusTotal scan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do we activate the five team seats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Share the key privately with licensed teammates only. Each person opens Settings in GhostKey, selects Team & License, pastes the team key and clicks Activate. Activation works offline."
+            }
           }
         ]
       }
@@ -117,28 +141,8 @@
   <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    /* Hallmark · redesign: full · hero: Stage · editorial · APM Labs */
-    /* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, lead with actual product interactions */
-    /* Hallmark · waive 39b · GhostKey demo player · The entire video poster plays the demo, including the preview image. */
-    /* Hallmark · waive 80 · Spot the Leak · The four faces are characters from the screen sharing game linked here. */
-    /* Hallmark · waive 59 · Pricing and installation · Keeping plans close to the trial terms makes license comparison easier. */
-    html, body { overflow-x: clip; }
-    :focus-visible { outline: 3px solid var(--accent); }
-    .btn:active { transform: translateY(1px); }
-    .btn:disabled { background:var(--tint); color:var(--secondary); border-color:var(--strong-rule); cursor:not-allowed; }
     :root { --chat-base:#1e1f29; }
     html:not(.win) .only-win, html:not(.mob) .only-mob, html.win .not-win, html.mob .not-mob { display: none !important; }
-    @media (min-width: 961px) { .hero { align-items: start; } .hero > div:first-child { padding-top: 24px; } }
-    .warn h4 { font-size: 19px; color: var(--text); }
-    .mail-chat { padding: 20px; background: var(--chat-base); font-size: 16px; } .mail-chat p { margin: 0; padding: 12px 0; } .mail-chat b { display: block; color: var(--accent); font-size: 15px; } .mail-chat code { background: none; padding: 0; } .mail-chat s { text-decoration: none; }
-    .tiers { display: grid; grid-template-columns: 1fr 1.25fr 1fr; margin-top: 36px; }
-    .tiers > div { padding: 32px; border: 1px solid var(--line); margin: 20px 0; display: flex; flex-direction: column; } .tiers > :first-child { border-right: 0; border-radius: 16px 0 0 16px; } .tiers > :last-child { border-left: 0; border-radius: 0 16px 16px 0; }
-    .tiers .main { margin: 0; border: 2px solid var(--fill); border-radius: 18px; background: var(--surface); }
-    .tiers ul { margin: 20px 0 auto; padding-bottom: 28px; font-size: 16px; }
-    .price { color: var(--text); font-variant-numeric: tabular-nums; font-size: 48px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; margin: 8px 0; } .price small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-    .crowd { display: flex; justify-content: center; } .crowd svg { width: 25%; max-width: 132px; border-radius: 50%; margin: 0 -4px; border: 5px solid var(--bg); }
-    @media (max-width: 960px) { .tiers { grid-template-columns: 1fr; gap: 16px; } .tiers > div, .tiers > :first-child, .tiers > :last-child { margin: 0; border: 1px solid var(--line); border-radius: 16px; padding: 28px; } .tiers .main { order: -1; border: 2px solid var(--fill); } }
-      td, th[scope=col] { min-width: 110px; }
   </style>
 </head>
 <body class="gk" data-paper data-cover>
@@ -153,31 +157,30 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">Questions</a>
         <a href="https://play.apmlabs.dev/play">Game</a>
-        <a class="btn quiet" href="#install">Install</a>
+        <a class="btn not-win" href="#install">Try it free</a><a class="btn only-win" href="/download">Try it free</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="spot">
         <div class="sky" aria-hidden="true"></div>
-        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" fetchpriority="high" /><span>{{STRIPE_KEY_1}}</span><span>{{OPENAI_KEY_1}}</span><span>{{DB_CREDS_1}}</span></div>
+        <div class="boo" aria-hidden="true"><img src="/assets/ghost.webp" alt="" width="628" height="783" fetchpriority="high" /><span><s class="key">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span><span><s class="key">sk-proj-8vQpR</s><s class="mask">{{OPENAI_KEY_1}}</s></span><span><s class="key">a:p9xK7v@db</s><s class="mask">{{DB_CREDS_1}}</s></span></div>
         <div class="say-it">
           <h1>Hide API&nbsp;keys while screen sharing.</h1>
-          <p class="lead">GhostKey covers common API keys in your editor and clipboard. It runs on your computer and has no network code.</p>
+          <p class="lead">GhostKey turns the keys in your editor and clipboard into names. It runs on your computer and has no network code.</p>
           <div class="row">
-            <a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a>
-            <a class="btn only-win" href="/download">Try Pro free for 14 days</a>
+            <a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a>
             <button class="btn only-mob" id="send-link" type="button" aria-live="polite">Share 14-day trial link</button>
             <a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy GhostKey Personal Pro for $15 once at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a>
           </div>
-          <div class="plans"><span>Trial: no card, no account. Pro: pay once, with a <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a>.</span> <a href="#pricing">Compare plans</a></div>
-          <div class="team-offer"><a class="team-link" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack, $49</a> (5 people)</div>
+          <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li><a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a></li></ul>
         </div>
       </section>
 
       <section class="see" id="demo">
         <h2>Flip the switch. See what the call sees.</h2>
-
+        <div class="scene live-scene">
+          <img class="peek" src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" />
         <div class="win call">
           <div class="win-top"><span>Screen share demo</span><b class="on">Keys masked</b><b class="off">Keys visible</b></div>
           <div class="stage">
@@ -201,122 +204,73 @@
             <span>Try it. These keys are made up.</span>
           </div>
         </div>
+        </div>
+        <ul class="editors" aria-label="Works in"><li>VS Code</li><li>Cursor</li><li>Windsurf</li><li>JetBrains</li><li>Visual Studio</li><li>Neovim</li></ul>
+        <p class="note mid">Made for Windows first, with early macOS and Linux builds. <a href="#where">What works where</a></p>
       </section>
 
-      <section id="pricing">
-      <div class="platform-info">
-        <p class="note">Works in VS Code, Cursor, Windsurf, JetBrains, Visual Studio and Neovim. Made for Windows first, with early macOS and Linux builds. <a class="only-mob" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></p>
-      </div>
-        <h2 class="mid">GhostKey plans</h2>
-        <p class="lead mid">Try Pro for 14 days. No card or subscription.</p>
-        <div class="tiers">
-          <div>
-            <h3>Free</h3>
-            <p class="price">$0</p>
-            <p>Manual masking after the trial. No automatic masking or editor protection.</p>
-            <ul class="ticks">
-              <li>Finds secrets on your clipboard</li>
-              <li>Paste masked on Windows with <kbd>Ctrl+Shift+V</kbd></li>
-              <li>Hides whole windows titled like <code>.env</code> on Windows calls. Keys in visible editors stay readable.</li>
-              <li>Secrets in memory only, with a quick wipe</li>
-            </ul>
-            <a class="btn quiet" href="#install">Download</a>
-          </div>
-          <div class="main">
-            <h3>Personal Pro</h3>
-            <p class="price">$15 <small>once</small></p>
-            <p>All your devices. All v1.x updates.</p>
-            <ul class="ticks">
-              <li>Everything in Free</li>
-              <li>Covers common keys in your editor during calls</li>
-              <li>Puts real values back with <kbd>Ctrl+Alt+V</kbd></li>
-              <li>Distinguishes localhost from AI and chat tabs</li>
-            </ul>
-            <a class="btn" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener">Buy Personal Pro, $15</a>
-          </div>
-          <div>
-            <h3>Team Pack</h3>
-            <p class="price">$49 <small>once, 5 people</small></p>
-            <p>One key for five people in one organization. All v1.x updates.</p>
-            <ul class="ticks">
-              <li>One shared <code>.ghostkey-profile.json</code></li>
-              <li>Rules for your internal apps and key formats</li>
-              <li>Priority support</li>
-            </ul>
-            <a class="btn quiet" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack, $49</a>
-          </div>
+      <section class="chapter" id="how">
+        <h2>Three ways a key gets out</h2>
+        <p class="lead">And what GhostKey does about each one.</p>
+        <div class="ways">
+          <article class="scene way wide orange">
+            <div class="tell">
+              <h3>From your editor, on a call</h3>
+              <p>When the call starts, keys turn into names. Your file on disk does not change.</p>
+              <p>On Windows it starts by itself with OBS, Zoom and Loom, and when Teams, Discord or a browser call uses your microphone. Joining without one? Turn it on with one click.</p>
+              <details class="more"><summary>What it covers, and what it misses</summary>
+              <p>About 30 kinds of secrets. For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Private key blocks are covered in the VS Code family, JetBrains and Neovim, not yet in Visual Studio.</p>
+              <p><b>Emails, card numbers, and passwords that are short or have no digit stay visible</b>, so close that file first.</p>
+              <p><b>Before your first call</b>, open a sample file with a dummy API key and join a private test call from a second device. If the second screen shows the key, stop sharing and check your editor connection.</p></details>
+            </div>
+            <div class="win code"><div class="win-top"><span>payments.js</span><b class="air">On Air</b></div><div class="env">
+              <div data-n="11"><span><i>import</i> Stripe <i>from</i> "stripe";</span></div>
+              <div data-n="12"><span>const stripe = new Stripe(</span></div>
+              <div data-n="13"><span>&nbsp; <span class="swap"><s class="key">"sk_live_51NxYzQ9a…"</s><s class="mask">██ {{STRIPE_KEY_1}} · ON-AIR SHIELD</s></span></span></div>
+              <div data-n="14"><span>);</span></div>
+              <div data-n="15"><span>await stripe.charges.list();</span></div>
+            </div></div>
+          </article>
+
+          <article class="scene way violet">
+            <div class="tell">
+              <h3>Into Slack or an AI chat</h3>
+              <p>The chat gets a name, so your question still makes sense. Localhost and developer tabs are left alone.</p>
+              <p>On Windows, when you are off the call, <kbd>Ctrl+Alt+V</kbd> puts the real value back in your editor.</p>
+            </div>
+            <div class="talk">
+              <p class="me">Why does this fail?<br /><code>curl -u <span class="swap"><s class="key">sk_live_51NxYz</s><s class="mask">{{STRIPE_KEY_1}}</s></span>:</code></p>
+              <p class="ai">You are missing the address. Add <code>api.stripe.com</code> after <s class="mask">{{STRIPE_KEY_1}}</s></p>
+            </div>
+          </article>
+
+          <article class="scene way blue" id="safe-screen">
+            <div class="tell">
+              <h3>With your whole screen <span class="badge">Experimental</span></h3>
+              <p>On Windows, share the <b>GhostKey safe screen</b> window instead of your screen. It shows your main screen about a second late, after GhostKey has checked the text on it.</p>
+              <details class="more"><summary>How to turn it on, and what it misses</summary>
+              <p>In Settings, Experimental, turn on Cover any window that shows a secret, then the safe screen. It opens when you go On Air. Try it before a real call.</p>
+              <p>Videos do not play in it, and it does not catch secrets in pictures, in apps that do not let their text be read, or passwords without a name next to them. In an editor with the add-on, only what the add-on hides is hidden, so keys in its terminal or chat panel stay visible.</p></details>
+            </div>
+            <div class="screens" aria-hidden="true">
+              <div><b>Your screen</b><p></p><p></p><code>STREAM_KEY=live_1234…</code><p></p></div>
+              <div><b>What the call sees</b><p></p><p></p><p></p><small>The last safe picture</small></div>
+            </div>
+          </article>
         </div>
-        <div class="license-help">
-          <p>Check out via Polar. Your license key arrives by email.</p>
-          <details>
-            <summary>How do we activate the five team seats?</summary>
-            <p>Share the key privately with licensed teammates only. Each person opens <b>Settings</b> in GhostKey, selects <b>Team &amp; License</b>, pastes the team key and clicks <b>Activate</b>. Activation works offline.</p>
-          </details>
-          <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund policy</a>
-        </div>
+        <button class="video film" type="button" id="watch" data-yt="C10N_1oKsnA" data-title="GhostKey demo video"><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><span><b>Watch it hide a key</b><i>Play the 80-second demo</i></span></button>
       </section>
 
-      <section class="block" id="how">
-        <h2>How GhostKey works</h2>
-
-        <div class="pair">
-          <div>
-            <h3>See it in 80 seconds</h3>
-            <p>A call, a paste into chat, and the answer back in the editor.</p>
-          </div>
-          <button class="video" type="button" data-yt="C10N_1oKsnA" data-title="GhostKey demo video"><img src="/assets/ghostkey-video.webp" alt="" width="1120" height="630" loading="lazy" /><span>Watch the 80 second demo</span></button>
-        </div>
-
-        <div class="pair">
-          <div>
-            <h3>You join a call</h3>
-            <p>On Windows, GhostKey notices when OBS, Zoom or Loom is open, and when Teams, Discord or a browser call such as Google Meet uses your microphone. It then covers about 30 kinds of secrets in VS Code, Cursor, Windsurf, JetBrains, Visual Studio and Neovim.</p>
-            <p>Emails, card numbers, and passwords that are short or have no digit stay visible, so close that file first.</p>
-            <p>Joining Teams, Discord or Meet without a microphone? Turn on On-Air manually before sharing.</p>
-            <details class="more"><summary>What it covers, and how to test it</summary>
-            <p>For example: keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Private key blocks are covered in the VS Code family, JetBrains and Neovim, not yet in Visual Studio.</p>
-            <p><b>Before your first call</b>, open a sample file containing only a dummy API key. Join a private test call from a second device. Share the editor and check that the second screen shows a placeholder. If the key is visible, stop sharing and check your editor connection.</p></details>
-          </div>
-          <div class="win"><div class="env">
-            <div data-n="12"><span>const stripe = new Stripe(</span></div>
-            <div data-n="13"><span>&nbsp; <s class="mask">{{STRIPE_KEY_1}}</s></span></div>
-            <div data-n="14"><span>);</span></div>
-          </div><div class="win-bot"><span>The file on your disk does not change.</span></div></div>
-        </div>
-
-        <div class="pair" id="safe-screen">
-          <div>
-            <h3>You share your whole screen</h3>
-            <p>New in 0.4, on Windows: the safe screen. In Zoom, Meet, Discord or OBS, share the window named <b>GhostKey safe screen</b> instead of your screen. It shows your main screen about a second late, after GhostKey has checked the text in the windows on it.</p>
-            <p>It is experimental, off at first, and does not catch everything. Try it before a real call.</p>
-            <details class="more"><summary>How to turn it on, and what it misses</summary>
-            <p>In Settings, Experimental, turn on Cover any window that shows a secret, then the safe screen. It opens when you go On Air. Videos do not play in it, and it does not catch secrets in pictures, in apps that do not let their text be read, or passwords without a name next to them. In an editor with the add-on, only what the add-on hides is hidden, so keys in its terminal or chat panel stay visible.</p></details>
-          </div>
-          <div class="win"><div class="mail-chat">
-            <p><b>Your screen</b><code>STREAM_KEY=live_123456789_aB3dE5gH…</code></p>
-            <p><b>What the call sees</b>The last safe picture, without the key.</p>
-          </div><div class="win-bot"><span>This key is made up.</span></div></div>
-        </div>
-
-        <div class="pair">
-          <div>
-            <h3>You paste into Slack or an AI chat</h3>
-            <p>Real keys are replaced with readable names, so the question still makes sense. Localhost and developer tabs are left alone.</p>
-            <p>On Windows, copy the answer and press <kbd>Ctrl+Alt+V</kbd> in your editor. The real values are put back. This shortcut is blocked while you are on a call.</p>
-          </div>
-          <div class="win"><div class="mail-chat">
-            <p><b>You</b>Why does this fail?<br /><code>curl -u <s class="mask">{{STRIPE_KEY_1}}</s>: api.stripe.com</code></p>
-            <p><b>AI chat</b>The colon is fine. Add <code>-d amount=500</code> after <code><s class="mask">{{STRIPE_KEY_1}}</s></code>.</p>
-          </div><div class="win-bot"><span>The chat only ever sees the name.</span></div></div>
-        </div>
-
-      </section>
-
-      <section class="block band" id="proof">
-        <h2>Check the offline build</h2>
-        <p class="lead">GhostKey has no network code. It keeps its copy of your keys in memory only and never writes them to disk, so closing the app clears it. On Windows, <kbd>Ctrl+Shift+Alt+X</kbd> clears it at once.</p>
-        <div class="proof-steps">
-        <p style="margin-top:20px;max-width:44em"><b>Without any tools:</b> on Windows, open Resource Monitor, then the Network tab, while GhostKey runs. It lists every program that uses the network, and ghostkey.exe should not be there.</p>
+      <section class="chapter" id="proof">
+        <h2>No network code. Check it yourself.</h2>
+        <p class="lead">You should not have to trust a tool that reads your keys.</p>
+        <div class="scene evidence">
+          <div class="tell">
+            <ul class="ticks">
+              <li><b>Keys stay in memory only.</b> They are never written to disk, and closing the app clears them. On Windows, <kbd>Ctrl+Shift+Alt+X</kbd> clears them at once.</li>
+              <li><b>No account and no telemetry.</b> Your license is checked on your computer.</li>
+              <li><b>Test it without tools.</b> On Windows, open Resource Monitor, then Network. It lists every program that uses the network, and ghostkey.exe should not be there.</li>
+            </ul>
         <details class="more"><summary>Check it with developer tools</summary>
         <p>List the libraries the app asks for.</p>
         <div class="tabs" role="group" aria-label="Your system" style="margin-top:28px">
@@ -332,17 +286,75 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">SHA-256 checksums</a>
         </div>
         </details>
+          </div>
+          <figure><img src="/assets/check-it-yourself.webp" alt="The Check it yourself window in GhostKey 0.4. Windows network libraries loaded now: none. Secrets: in memory only. License check: on this PC." width="656" height="343" loading="lazy" /><figcaption>The real window in GhostKey 0.4: Vault, Check it yourself.</figcaption></figure>
         </div>
       </section>
 
-      <section class="block" id="install">
-        <h2>Install it</h2>
-        <div class="facts">
+      <section class="chapter" id="pricing">
+        <h2>Pay once. Keep it.</h2>
+        <p class="lead">Everyone starts with 14 days of Pro. No card, no subscription.</p>
+        <div class="tiers">
           <div>
-            <h3>Windows</h3>
-            <div>
-              <p>Unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer.</p>
-              <p style="margin-top:12px"><a href="/download">Download Windows ZIP</a></p>
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <a class="btn quiet not-win" href="#install">Download</a><a class="btn quiet only-win" href="/download">Download</a>
+            <p>What stays after the trial. You mask by hand, and keys in your editor are not covered.</p>
+            <ul class="ticks">
+              <li>Finds secrets on your clipboard</li>
+              <li>Pastes them masked with <kbd>Ctrl+Shift+V</kbd> on Windows</li>
+              <li>Hides whole windows titled like <code>.env</code> on Windows calls</li>
+            </ul>
+          </div>
+          <div class="main">
+            <h3>Personal Pro</h3>
+            <p class="price">$15 <small>once</small></p>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener">Buy Personal Pro, $15</a><a class="btn quiet not-win" href="#install">Try it free first</a><a class="btn quiet only-win" href="/download">Try it free first</a>
+            <p>For you, on all your devices. All v1.x updates.</p>
+            <ul class="ticks">
+              <li>Everything in Free, and it works by itself</li>
+              <li>Covers keys in your editor during calls</li>
+              <li>Masks keys when you switch to an AI chat or Slack</li>
+              <li>Puts real values back with <kbd>Ctrl+Alt+V</kbd> on Windows</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Team Pack</h3>
+            <p class="price">$49 <small>once, 5 people</small></p>
+            <a class="btn quiet" href="https://buy.polar.sh/polar_cl_JjXFoLOhjhSAlqX1V8VJ7hlLssw6an75v69TU2Vi8C9" target="_blank" rel="noopener">Buy Team Pack, $49</a>
+            <p>Pro for five people in one organization. All v1.x updates.</p>
+            <ul class="ticks">
+              <li>One shared <code>.ghostkey-profile.json</code></li>
+              <li>Rules for your own apps and key formats</li>
+              <li>Priority support</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note mid">You pay at Polar, and your key arrives by email. Not for you? <a href="https://legal.apmlabs.dev/ghostkey/terms.html">14-day refund</a>.</p>
+      </section>
+
+      <section class="chapter" id="install">
+        <h2>Ready before your next call</h2>
+        <div class="tabs os" role="group" aria-label="Your system"><button type="button" data-sys="win" aria-pressed="true">Windows</button><button type="button" data-sys="mac" aria-pressed="false">macOS</button><button type="button" data-sys="linux" aria-pressed="false">Linux</button></div>
+        <ol class="steps">
+          <li>
+            <h3>Get GhostKey</h3>
+            <div data-for="win"><p>Unzip the download and open <code>ghostkey.exe</code>. It is one file, with no installer.</p><p><a class="btn small" href="/download">Download Windows ZIP</a></p></div>
+            <div data-for="mac"><p>Early build. Run this in Terminal:</p><p><code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code></p><p><button class="btn quiet small" type="button" data-copy="brew-cmd">Copy command</button></p></div>
+            <div data-for="linux"><p>Early build. Get <code>ghostkey-linux-x64.tar.gz</code> from the release page.</p><p><a class="btn small" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Open the release page</a></p></div>
+          </li>
+          <li>
+            <h3>Connect your editor</h3>
+            <p>In Settings, find Your editors and click Connect, then restart the editor. For VS Code, you can also get the add-on.</p>
+            <p><a class="btn quiet small" href="https://marketplace.visualstudio.com/items?itemName=apmlabs.ghostkey">VS Code Marketplace</a></p>
+          </li>
+          <li>
+            <h3>Go On Air</h3>
+            <p>Open a file with a key in it and click Go On Air on the Vault page. You should see a name instead of the key.</p>
+            <p class="proofline"><code>STRIPE_KEY=</code><s class="mask">{{STRIPE_KEY_1}}</s></p>
+          </li>
+        </ol>
+        <div class="folds">
               <details class="warn verify-file" id="windows-warning">
                 <summary>Unsigned ZIP: check before opening</summary>
                 <p>GhostKey is not signed yet, so Windows cannot confirm who made it and may show a warning. Take it seriously, and check the file first:</p>
@@ -353,33 +365,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
                 </ol>
                 <p>If the checksum is different, or Windows names a specific threat, do not open the file and <a href="mailto:support@apmlabs.dev">contact us</a>. If you are not sure, you can wait for the signed version. On a work computer, ask your IT team.</p>
               </details>
-            </div>
-          </div>
-          <div>
-            <h3>macOS, early build</h3>
-            <div>
-              <p><code id="brew-cmd">brew install --cask apmlabsdev/tap/ghostkey</code></p>
-              <p style="margin-top:12px"><button class="btn quiet small" type="button" data-copy="brew-cmd">Copy command</button></p>
-            </div>
-          </div>
-          <div>
-            <h3>Linux, early build</h3>
-            <p><a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download ghostkey-linux-x64.tar.gz</a> from the release page.</p>
-          </div>
-          <div>
-            <h3>VS Code add-on</h3>
-            <div>
-              <p>It covers the keys in your editor while you share. It works together with the desktop app, so install both.</p>
-              <p style="margin-top:12px"><a class="btn quiet small" href="https://marketplace.visualstudio.com/items?itemName=apmlabs.ghostkey">VS Code Marketplace</a></p>
-            </div>
-          </div>
-          <div>
-            <h3>Then, in GhostKey</h3>
-            <p>Open Settings, find Your editors, and click Connect next to yours. VS Code needs no Connect if you got the add-on above. Restart the editor, open a file with a key in it, click Go On Air on the Vault page, and check that you see a name instead of the key. New versions: Settings has a button that opens the download page, or follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>.</p>
-          </div>
-        </div>
-
-        <details class="compatibility" id="where" style="margin-top:56px"><summary>What works where</summary>
+        <details class="compatibility" id="where"><summary>What works where</summary>
         <div class="scroll"><table class="stack">
           <thead><tr><th scope="col">Feature</th><th scope="col">Windows</th><th scope="col">macOS</th><th scope="col">Linux</th></tr></thead>
           <tbody>
@@ -392,6 +378,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
           </tbody>
         </table></div>
         </details>
+        </div>
         <script>
           function revealSection() {
             const section = document.getElementById(location.hash.slice(1));
@@ -405,9 +392,7 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
         </script>
       </section>
 
-
-
-      <section class="block aside" id="faq">
+      <section class="chapter" id="faq">
         <h2>Questions</h2>
         <div class="faq">
           <details>
@@ -426,50 +411,52 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
             <summary>Can I install GhostKey on macOS with Homebrew?</summary>
             <p>Yes. macOS Apple Silicon and Intel users can install GhostKey in one command: <code>brew install --cask apmlabsdev/tap/ghostkey</code>. The macOS build is early: clipboard masking and the editor shield work, but global hotkeys, covering other windows, and hiding its own window are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow, and CleanShot X are detected automatically.</p>
           </details>
+          <details>
+            <summary>What happens when the 14 days end?</summary>
+            <p>Nothing is charged, because there is no card. GhostKey keeps finding secrets on your clipboard, and on Windows you can still paste them masked with <code>Ctrl+Shift+V</code>. It stops covering keys in your editor and stops masking by itself, until you add a Pro license.</p>
+          </details>
+          <details>
+            <summary>Why does Windows show a warning?</summary>
+            <p>GhostKey is not signed yet, so Windows cannot confirm who made it. <a href="#windows-warning">Check the file first</a>: compare its checksum and read the VirusTotal scan.</p>
+          </details>
+          <details>
+            <summary>How do we activate the five team seats?</summary>
+            <p>Share the key privately with licensed teammates only. Each person opens <b>Settings</b> in GhostKey, selects <b>Team &amp; License</b>, pastes the team key and clicks <b>Activate</b>. Activation works offline.</p>
+          </details>
         </div>
       </section>
 
-      <section class="block" id="free">
-        <h2>Free tools and guides</h2>
-        <p class="lead">No install, no account. The tools run in your browser, and what you put in them stays there.</p>
+      <section class="chapter" id="free">
+        <h2>Free tools, right here</h2>
+        <p class="lead">No install, no account. What you put in them stays in your browser.</p>
         <div class="kit">
           <a href="/mask"><div class="pic" aria-hidden="true"><div><i>STRIPE_KEY</i>=<span class="wipe done"><span class="key">sk_live_51NxYz</span><span class="mask">{{STRIPE_KEY_1}}</span></span></div><div><i>OPENAI_KEY</i>=<span class="wipe"><span class="key">sk-proj-Ab3dE7</span><span class="mask">{{OPENAI_KEY_1}}</span></span></div><div><i>PORT</i>=4000</div></div><h3>Mask keys in a text</h3><p>Paste a log or some code, and get it back with names instead of keys.</p></a>
           <a href="/har-cleaner"><div class="pic" aria-hidden="true"><div><i>GET</i> /account <span style="color:var(--green)">200</span></div><div><i>cookie:</i> <span class="wipe done"><span class="key">id=8f2c41</span><span class="mask">Removed</span></span></div><div><i>authorization:</i> <span class="wipe"><span class="key">Bearer eyJ</span><span class="mask">Removed</span></span></div></div><h3>Clean a HAR file</h3><p>Removes cookies, tokens and passwords before you send it.</p></a>
           <a href="/api-key-formats"><div class="pic which" aria-hidden="true"><div><code>AKIA</code>AWS access key ID</div><div><code>ghp_</code>GitHub token</div><div><code>sk-ant-</code>Anthropic key</div></div><h3>Which API key is this?</h3><p>Type the first characters to see where a key comes from, and if it is secret.</p></a>
         </div>
-        <div class="reads">
-          <div><h3>Guides</h3><a href="/leaked-api-key">Respond to a leaked key</a><a href="/hide-env-from-claude-code">Protect .env in editors</a><a href="/hide-env-while-screen-sharing">Hide .env on calls</a></div>
+        <div class="more-links">
+          <a href="/leaked-api-key">Respond to a leaked key</a><a href="/hide-env-from-claude-code">Protect .env from AI tools</a><a href="/hide-env-while-screen-sharing">Hide .env on calls</a>
         </div>
+        <a class="scene game" href="https://play.apmlabs.dev/play">
+          <div class="tell"><h3>Think you would notice?</h3><p>Find the exposed secret on a shared screen in Spot the Leak.</p><span class="btn quiet">Play in the browser</span></div>
+          <div class="crowd" id="crowd" aria-hidden="true"></div>
+        </a>
       </section>
 
-      <section class="block pair">
-        <div>
-          <h2>Think you would notice?</h2>
-          <p class="lead">Find the exposed secret on a shared screen in Spot the Leak.</p>
-          <div class="row"><a class="btn quiet" href="https://play.apmlabs.dev/play">Play in the browser</a></div>
-        </div>
-        <a class="crowd" id="crowd" href="https://play.apmlabs.dev/play" tabindex="-1" aria-hidden="true"></a>
-      </section>
       <section class="end">
         <div class="sky" aria-hidden="true"></div>
         <img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" />
         <h2>Try it on your next call.</h2>
-        <p class="lead">Free for 14 days, without a card or an account.</p>
-        <div class="row"><a class="btn not-win" href="#install">See how to install it</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a></div>
+        <div class="row"><a class="btn not-win not-mob" href="#install">Try Pro free for 14 days</a><a class="btn only-win" href="/download">Try Pro free for 14 days</a><a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy GhostKey Personal Pro for $15 once at Polar (opens in a new tab)">Buy Personal Pro <span>$15</span></a></div>
+        <ul class="ticks promise"><li>No card, no account</li><li>Pay once</li><li>14-day refund</li></ul>
       </section>
     </main>
 
-    <footer class="foot">
-      <span>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></span>
-      <nav aria-label="More">
-        <a href="/#free">Free tools</a>
-        <a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a>
-        <a href="https://apmlabs.dev/changelog/">Changelog</a>
-        <a href="https://apmlabs.dev/umbramail/">UmbraMail</a>
-        <a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a>
-        <a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a>
-        <a href="https://apmlabs.dev/contact/">Feedback</a>
-      </nav>
+    <footer class="foot cols">
+      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b>GhostKey</b><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
+      <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>
   </div>
 
@@ -494,6 +481,13 @@ dumpbin /imports ghostkey.exe | findstr /i "ws2 winhttp wininet"</pre>
       mac: '# No output means no linked network libraries and no open connections\notool -L /Applications/GhostKey.app/Contents/MacOS/ghostkey | grep -iE "network|cfnetwork|curl"\nlsof -i -a -p $(pgrep ghostkey)',
       linux: '# No output means no linked network libraries and no open connections\nldd ./ghostkey | grep -iE "curl|ssl|http"\nss -tp | grep ghostkey',
     };
+    const pickSystem = (sys) => {
+      document.querySelectorAll('[data-sys]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.sys === sys));
+      document.querySelectorAll('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== sys; });
+      document.getElementById('windows-warning').hidden = sys !== 'win';
+    };
+    document.querySelectorAll('[data-sys]').forEach((b) => b.addEventListener('click', () => pickSystem(b.dataset.sys)));
+    pickSystem(/Mac/.test(navigator.userAgent) ? 'mac' : /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : 'win');
     document.querySelectorAll('[data-os]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-os]').forEach((x) => x.setAttribute('aria-pressed', x === b));
       document.getElementById('proof-code').textContent = snippets[b.dataset.os];
