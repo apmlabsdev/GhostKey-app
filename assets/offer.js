@@ -41,8 +41,10 @@
       if (price) {
         change(price, `${PRICE} <small>once</small>`);
         add(price, 'afterend', `Half price until ${UNTIL}. Start the free trial today, and buy before then if you like it.`);
-      } else add(a.closest('.row'), 'beforebegin', `<span class="price">${PRICE}</span><span>${bar ? `Until ${UNTIL}` : ends}</span>`);
+      } else add(a.closest('.row'), 'beforebegin', `<span class="price">${PRICE.replace(' <span class="cut"', ' <small class="once">once</small> <span class="cut"')}</span><span>${bar ? `Until ${UNTIL}` : ends}</span>`);
     });
+    const data = document.querySelector('script[type="application/ld+json"]');
+    if (data?.textContent.includes('"price": "15"')) change(data, data.innerHTML.replace('"price": "15"', '"price": "7.50",\n          "priceValidUntil": "2027-01-07"'));
     const tick = setInterval(() => {
       if (left() <= 0) { clearInterval(tick); undo.reverse().forEach((f) => f()); return; }
       const now = clock();

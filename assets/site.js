@@ -34,12 +34,26 @@ document.querySelectorAll('.split input[type=range]').forEach((range) => {
   window.addEventListener('pageshow', sync);
   sync();
 });
+// Desktop programs on a phone: send the page to the computer instead of opening a download.
+if (/Android|iPhone|iPad|iPod|Mobi/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.querySelectorAll('[data-desk]').forEach((a) => {
+  a.textContent = 'Send to my computer';
+  a.setAttribute('aria-live', 'polite');
+  a.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const url = a.dataset.desk;
+    try {
+      if (navigator.share) await navigator.share({ url }); else await navigator.clipboard.writeText(url);
+      a.textContent = navigator.share ? 'Now open it on your computer' : 'Link copied. Open it on your computer';
+    } catch (err) { if (err.name !== 'AbortError') a.textContent = url; }
+  });
+});
 // The real editor picture: drag the line, or use the switch.
 document.querySelectorAll('.call').forEach((call) => {
   const real = call.querySelector('.real'), box = call.querySelector('.switch input'), range = real?.querySelector('input');
   if (!range) return;
+  const edge = () => matchMedia('(max-width:700px)').matches ? 34 : 57; // where the first key starts in the picture
   const say = () => range.setAttribute('aria-valuetext', box.checked ? 'Keys hidden' : 'Keys visible');
-  range.addEventListener('input', () => { real.style.setProperty('--at', range.value + '%'); real.classList.add('drag'); box.checked = range.value < 50; box.dispatchEvent(new Event('drag')); say(); });
+  range.addEventListener('input', () => { real.style.setProperty('--at', range.value + '%'); real.classList.add('drag'); box.checked = range.value < edge();  box.dispatchEvent(new Event('drag')); say(); });
   box.addEventListener('change', () => { real.classList.remove('drag'); real.style.removeProperty('--at'); range.value = box.checked ? 0 : 100; say(); });
 });
 // One round play button over our own video. Without this script the browser's own controls stay.
@@ -82,7 +96,7 @@ if (!calm && 'IntersectionObserver' in window) {
     // Also the ones a fast scroll jumped over.
     document.querySelectorAll('.later:not(.seen)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * .92) show(el); });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.products > *, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .close, .sorts > *, .kit > a, .reads > *, .inboxes > *, .log article, .faq').forEach((el) => {
+  document.querySelectorAll('.products > *, :is(.block, .chapter) > h2, :is(.block, .chapter) > .lead, .pair, .way, .film, .evidence, .steps > *, .folds > *, .game, .facts > *, .tiers, .close, .sorts > *, .kit > a, .reads > *, .inboxes > *, .log article, :not(.rest) > .faq').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('later');
     seen.observe(el);
