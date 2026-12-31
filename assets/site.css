@@ -398,7 +398,7 @@ html.win {border:0;border-radius:0;overflow:visible;overflow-x:clip}
 [data-cover] #pricing h2 {margin-top:48px}
 [data-cover] .proof-steps {max-width:60rem}
 [data-paper] :is(.top nav, .btn.quiet, .price small, .foot, .note, .plans, .team-offer, .lead) {font-weight:400}
-[data-paper] :is(.btn, .switch, .tabs button, .faq summary, .tag, .mask, .kit a, .brand, .win-top b, .win-bot, .env i, .price, h1,h2,h3,h4,b,strong,summary) {font-weight:700}
+[data-paper] :is(.switch, .faq summary, .tag, .mask, .win-top b, .env i, .price, h4,b,strong,summary) {font-weight:600}
 [data-paper] .btn.quiet {font-weight:700}
 [data-paper] .pitch h2 a:focus-visible {outline-offset:4px}
 [data-cover] #demo h1 {text-wrap:pretty;font-weight:600;letter-spacing:-.047em}
@@ -436,3 +436,59 @@ html.win {border:0;border-radius:0;overflow:visible;overflow-x:clip}
 [data-paper] .kit h3 {padding:18px 0 0}
 [data-paper] .kit p {padding:6px 0 24px}
 [data-paper] .kit>a:hover h3 {text-decoration:underline}
+
+/* One calm look for every page: same type, pill buttons, quiet lines. Colour stays on the main button and in the demos. */
+[data-paper] { --line:#26262d; --line-strong:#3a3a44; --soft:#ffffff14; --ease:cubic-bezier(.2,.7,.2,1); }
+[data-paper] h1, [data-cover] #demo h1, [data-cover] .home-head h1 { font-weight:600; letter-spacing:-.045em; line-height:1.06; }
+[data-paper] .page-head h1, [data-paper] .hero h1, [data-cover] #demo h1 { font-size:clamp(36px,4.6vw,60px); }
+[data-paper] :is(h2,h3,.pitch h2) { font-weight:600; letter-spacing:-.03em; }
+[data-paper] h3 { letter-spacing:-.018em; }
+[data-paper] .prose h1 { font-size:clamp(34px,4.2vw,52px); }
+[data-paper] .top { border-bottom:0; }
+[data-paper] .brand { font-weight:600; letter-spacing:-.03em; }
+[data-paper] :is(.btn,.tabs button) { border-radius:99px; font-weight:600; transition:background-color .2s, color .2s, border-color .2s, filter .2s; }
+[data-paper] .btn.small { min-height:44px; padding:9px 18px; font-size:15px; }
+[data-paper] .btn:not(.quiet):hover, [data-cover] #demo .btn:not(.quiet):hover { background:var(--fill); color:var(--on-fill); filter:brightness(1.12); }
+[data-paper] .btn.quiet, [data-paper] .top nav .btn, [data-paper] .top nav .btn.quiet { background:var(--soft); border-color:transparent; color:var(--text); font-weight:600; }
+[data-paper] .btn.quiet:hover, [data-paper] .top nav .btn:hover, [data-paper] .top nav .btn.quiet:hover, [data-cover] #demo .btn.quiet:hover, [data-cover] .top .btn:hover { background:#ffffff26; color:var(--text); filter:none; }
+[data-paper] .btn:disabled, [data-paper] .btn:disabled:hover { background:var(--soft); color:var(--muted); filter:none; cursor:not-allowed; }
+[data-paper] .mail-actions .btn.quiet { background:var(--soft); border-color:transparent; }
+[data-paper] .tabs button { min-height:44px; border-color:transparent; background:var(--soft); }
+[data-paper] .tabs button:hover { background:#ffffff26; }
+[data-paper] .tabs button[aria-pressed=true] { background:var(--text); color:var(--bg); }
+[data-paper] a { transition:color .2s; }
+[data-paper] .win { border:1px solid var(--grid); border-radius:18px; }
+[data-paper] .win-bot { background:transparent; border-top:1px solid var(--grid); font-weight:400; }
+[data-paper] .kit a { font-weight:400; }
+[data-paper] .kit h3 { font-size:21px; }
+[data-paper] .kit .pic { border-radius:18px; }
+[data-paper] #pricing .tiers .main { border-width:1px; }
+[data-paper] .tasks a { border-color:transparent; background:var(--soft); transition:background-color .2s, color .2s; }
+
+/* Movement: short, once, and none for people who turned it off */
+@view-transition { navigation:auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.25s; }
+:root { interpolate-size:allow-keywords; }
+@media (prefers-reduced-motion:no-preference) {
+  .later { opacity:0; transform:translateY(18px); }
+  .later.seen { opacity:1; transform:none; transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  details::details-content { height:0; overflow:clip; transition:height .3s var(--ease), content-visibility .3s allow-discrete; }
+  details[open]::details-content { height:auto; }
+  .top nav[popover]:popover-open { animation:drop .22s var(--ease); }
+  .live:has(input:checked) .mask.on { animation:cover .5s var(--ease) both; }
+  .live [data-n="3"] .mask.on { animation-delay:.12s !important; } .live [data-n="5"] .mask.on { animation-delay:.24s !important; }
+  .live .faces { animation:fade .35s; }
+}
+@media (prefers-reduced-motion:reduce) { @view-transition { navigation:none; } }
+@keyframes drop { from { opacity:0; transform:translateY(-8px); } }
+@keyframes cover { from { clip-path:inset(0 100% 0 0 round 5px); } to { clip-path:inset(0 round 5px); } }
+@keyframes fade { from { opacity:0; } }
+@media print { .later { opacity:1; transform:none; } }
+
+/* The GhostKey offer, filled in by offer.js */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.offer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2px 18px; padding:9px 20px; background:#24150a; color:#fff; font-size:15px; line-height:1.4; text-align:center; }
+.offer b { font-weight:600; } .offer a { color:#ffa15c; font-weight:600; padding:9px 0; }
+.offer .clock, .deal .clock { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.deal { color:var(--text); font-size:16px; line-height:1.5; margin-top:14px; max-width:36em; } .deal + .note { margin-top:8px; }
+.price s, .checkout s { color:inherit; opacity:.7; font-weight:500; } .price s { font-size:.55em; letter-spacing:-.02em; margin-right:4px; }

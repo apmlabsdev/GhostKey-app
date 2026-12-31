@@ -29,8 +29,9 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <style>.cleaner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } .drop { position: relative; display: block; border: 2px dashed #6b6b76; border-radius: 14px; padding: 40px 24px; text-align: center; cursor: pointer; color: var(--text); font-weight: 650; } .drop span { display: block; color: var(--muted); font-weight: 400; font-size: 16px; } .drop:hover, .drop.drag { border-color: var(--accent); background: var(--surface); } .drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; } .drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; } #status { color: var(--text); font-size: 21px; font-weight: 650; line-height: 1.35; } #found { margin-top: 16px; } @media (max-width: 800px) { .cleaner { grid-template-columns: minmax(0, 1fr); } }</style>
 </head>
-<body class="gk">
+<body data-paper class="gk">
   <a class="skip" href="#main">Skip to content</a>
+  <script src="/assets/offer.js" data-bar></script>
   <div class="wrap">
     <header class="top">
       <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
