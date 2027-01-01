@@ -34,7 +34,7 @@
   <script src="/assets/offer.js" data-bar></script>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -45,12 +45,12 @@
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" class="chapters tool">
       <div class="page-head">
         <h1>Clean a HAR file before you send it</h1>
         <p class="lead">A HAR file is a recording of your browser's network traffic, often with the cookies that keep you signed in. Open it here, and download a copy without them. Your file is not uploaded.</p>
       </div>
-      <div class="cleaner">
+      <div class="cleaner bench">
         <div>
           <label class="drop" id="drop">Choose a HAR file, or drop it here<span>.har or .json</span><input id="file" type="file" accept=".har,.json,application/json" /></label>
           <label class="switch" style="margin-top:20px"><input type="checkbox" id="bodies" checked /><span>Remove page contents too</span></label>
@@ -72,25 +72,25 @@
           <div><h3>What it removes</h3><p>All cookies, sign-in headers, values in links and forms that are named like a token, password, key or session, and known formats such as JWT, AWS, GitHub, Stripe, OpenAI and Slack keys.</p></div>
           <div><h3>What stays</h3><p>Addresses, status codes, timings and other headers, so support can still see what went wrong. Email addresses, names and IP addresses inside links also stay.</p></div>
           <div><h3>What it can miss</h3><p>A secret with an unusual name or format. Open the clean copy in a text editor and search for your email and your company name before you send it.</p></div>
-          <div><h3>Does Chrome not do this?</h3><p>By default, Chrome leaves out the <code>Cookie</code>, <code>Set-Cookie</code> and <code>Authorization</code> headers <a href="https://developer.chrome.com/docs/devtools/network/reference">when it saves a HAR file</a>. Tokens in links, forms and page contents are not on that list.</p></div>
+          <div><h3>Does Chrome not do this?</h3><p>By default, Chrome leaves out the <code translate="no">Cookie</code>, <code translate="no">Set-Cookie</code> and <code translate="no">Authorization</code> headers <a href="https://developer.chrome.com/docs/devtools/network/reference">when it saves a HAR file</a>. Tokens in links, forms and page contents are not on that list.</p></div>
           <div><h3>Already sent one?</h3><p>Sign out of that site on all devices, so the old session stops working, and ask for the file to be deleted. If it held an API key, <a href="/leaked-api-key">replace the key</a>.</p></div>
-          <div><h3>What is sent</h3><p>Never your file. We count visits, reading time and clicks on our links and buttons with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code>connect-src</code>). Load it, go offline, and it still works.</p></div>
+          <div><h3>What is sent</h3><p>Never your file. We count visits, reading time and clicks on our links and buttons with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code translate="no">connect-src</code>). Load it, go offline, and it still works.</p></div>
         </div>
         <p style="margin-top:28px">Sharing a log or a config instead? <a href="/mask">Mask the keys in any text</a>.</p>
       </section>
-      <section class="block pair">
+      <section class="block pair scene meet gk">
         <div><h2>And on a call?</h2><p class="lead">GhostKey is our desktop app. It covers common API keys in your code editor while you share your screen.</p><div class="row"><a class="btn" href="/">See GhostKey</a><a class="btn quiet" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></div></div>
-        <div class="win"><div class="env">
-          <div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask">{{STRIPE_KEY_1}}</s></span></div>
-          <div data-n="2"><span><i>OPENAI_API_KEY</i>=<s class="mask">{{OPENAI_KEY_1}}</s></span></div>
+        <div class="win"><img class="over" src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><div class="env" translate="no">
+          <div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask" translate="no">{{STRIPE_KEY_1}}</s></span></div>
+          <div data-n="2"><span><i>OPENAI_API_KEY</i>=<s class="mask" translate="no">{{OPENAI_KEY_1}}</s></span></div>
           <div data-n="3"><span><i>PORT</i>=4000</span></div>
         </div><div class="win-bot"><span>What people on the call see, with GhostKey on</span></div></div>
       </section>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>

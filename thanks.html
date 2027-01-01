@@ -14,7 +14,7 @@
   <a class="skip" href="/#main">Skip to content</a>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -25,20 +25,22 @@
       </nav>
     </header>
 
-    <main id="main" class="page-head">
-      <h1>Thank you. Your key is on its way.</h1>
-      <p class="lead">Your license key (it starts with <code>GK1-</code>) comes from <strong>keys@apmlabs.dev</strong>, usually within a few seconds.</p>
-      <div class="facts" style="margin-top:44px">
-        <div><h3>1. Open GhostKey</h3><p>No app yet? <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download GhostKey v0.4.0</a>. The Windows file is not signed yet, so Windows may say the publisher is unknown. You can check the file before you open it: <a href="/#windows-warning">see how</a>.</p></div>
-        <div><h3>2. Paste the key</h3><p>Go to Settings, then Team &amp; License, paste the key and click Activate. It works offline.</p></div>
-        <div><h3>3. Connect your editor</h3><p>In Settings, find Your editors and click Connect next to VS Code, Cursor, Windsurf, JetBrains, Visual Studio or Neovim.</p></div>
-        <div><h3>No email after 2 minutes?</h3><p>Look in Spam, or write to <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a> with your order email.</p></div>
-      </div>
+    <main id="main" class="after">
+      <header class="intro scene">
+        <div><h1>Thank you. Your key is on its way.</h1><p class="lead">Your license key (it starts with <code translate="no">GK1-</code>) comes from <strong>keys@apmlabs.dev</strong>, usually within a few seconds.</p></div>
+        <img class="ghost" src="/assets/ghost.webp" alt="" width="628" height="783" />
+      </header>
+      <ol class="steps">
+        <li><h3>Open GhostKey</h3><p>No app yet? <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Download GhostKey v0.4.0</a>. The Windows file is not signed yet, so Windows may say the publisher is unknown. You can check the file before you open it: <a href="/#windows-warning">see how</a>.</p></li>
+        <li><h3>Paste the key</h3><p>Go to Settings, then Team &amp; License, paste the key and click Activate. It works offline.</p></li>
+        <li><h3>Connect your editor</h3><p>In Settings, find Your editors and click Connect next to VS Code, Cursor, Windsurf, JetBrains, Visual Studio or Neovim.</p></li>
+      </ol>
+      <section class="buy scene"><div><h2>No email after 2 minutes?</h2><p>Look in Spam, or write to <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a> with your order email.</p></div></section>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>

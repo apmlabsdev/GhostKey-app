@@ -136,3 +136,13 @@ if (!calm && 'IntersectionObserver' in window) {
     watch.observe(call);
   });
 }
+// Guides: the list of chapters shows where you are.
+document.querySelectorAll('.toc').forEach((toc) => {
+  const links = [...toc.querySelectorAll('a[href^="#"]')].map((a) => [document.getElementById(a.hash.slice(1)), a]).filter(([h]) => h);
+  const mark = () => {
+    const now = links.findLast(([h]) => h.getBoundingClientRect().top < innerHeight * .35) ?? links[0];
+    links.forEach(([, a]) => { if (a === now[1]) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+});

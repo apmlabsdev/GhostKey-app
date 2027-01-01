@@ -40,7 +40,7 @@
   <script src="/assets/offer.js" data-bar></script>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -51,7 +51,7 @@
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" class="chapters tool">
       <div class="page-head">
         <h1>Mask your keys before you paste.</h1>
         <p class="lead">Put in a log, a config or some code. You get the same text with API keys and passwords replaced by names, ready for an AI chat, a ticket or a forum.</p><noscript><p class="note">This tool needs JavaScript.</p></noscript>
@@ -64,7 +64,7 @@
         </div>
         <div>
           <h2 id="out-label">Masked text</h2>
-          <pre id="out" tabindex="0" role="region" aria-labelledby="out-label"></pre>
+          <pre id="out" tabindex="0" role="region" aria-labelledby="out-label" translate="no"></pre>
           <div class="row"><button class="btn small" id="copy" type="button" disabled>Copy masked text</button><span class="note" id="count" role="status"></span></div>
           <p class="note next" id="app" hidden>GhostKey does this for you when you paste. <a href="/">Try it free for 14 days</a></p>
         </div>
@@ -75,23 +75,31 @@
         <p class="lead">Paste the reply here. The names turn into your real values again. This works until you close the tab.</p>
         <div class="boxes reply" style="margin-top:28px">
           <div><h2><label for="reply">The reply</label></h2><textarea id="reply" class="code" spellcheck="false" autocomplete="off"></textarea></div>
-          <div><h2 id="back-label">With your real values</h2><pre id="restored" tabindex="0" role="region" aria-labelledby="back-label"></pre><div class="row"><button class="btn quiet small" id="copy-back" type="button" disabled>Copy</button></div></div>
+          <div><h2 id="back-label">With your real values</h2><pre id="restored" tabindex="0" role="region" aria-labelledby="back-label" translate="no"></pre><div class="row"><button class="btn quiet small" id="copy-back" type="button" disabled>Copy</button></div></div>
         </div>
       </section>
 
       <section class="block">
         <h2>Good to know</h2>
         <div class="facts">
-          <div><h3>What is sent</h3><p>Never your text. We count visits, reading time and clicks on our links and buttons with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code>connect-src</code>). Load it, go offline, and it still works.</p></div>
+          <div><h3>What is sent</h3><p>Never your text. We count visits, reading time and clicks on our links and buttons with Cloudflare, without cookies, and your browser blocks every other connection from this page (<code translate="no">connect-src</code>). Load it, go offline, and it still works.</p></div>
           <div><h3>What it finds</h3><p>Stripe, OpenAI, Anthropic, GitHub, GitLab, AWS, Google, Slack, SendGrid, npm and Hugging Face keys, JWTs, private keys, passwords in URLs, and values named like a secret.</p></div>
           <div><h3>What it can miss</h3><p>Keys without a known format or a telling name, customer data, and addresses. Always read the text once yourself.</p></div>
         </div>
       </section>
+      <section class="block pair scene meet gk">
+        <div><h2>Skip the copying</h2><p class="lead">GhostKey is our desktop app. When you paste into Slack or an AI chat, it swaps the keys it recognizes for names. Free for 14 days, then part of Pro.</p><div class="row"><a class="btn" href="/">See GhostKey</a><a class="btn quiet" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></div></div>
+        <div class="win"><img class="over" src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><div class="env" translate="no">
+          <div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask" translate="no">{{STRIPE_KEY_1}}</s></span></div>
+          <div data-n="2"><span><i>OPENAI_API_KEY</i>=<s class="mask" translate="no">{{OPENAI_KEY_1}}</s></span></div>
+          <div data-n="3"><span><i>PORT</i>=4000</span></div>
+        </div><div class="win-bot"><span>What the chat gets, with GhostKey</span></div></div>
+      </section>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>

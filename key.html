@@ -9,11 +9,11 @@
   <link rel="apple-touch-icon" href="/assets/ghostkey-icon.png" />
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    #vaultView, #emptyView { max-width: 760px; } #emptyView { display: none; }
+    #emptyView { display: none; }
     .key-box { margin-top: 32px; background: var(--surface); border: 2px solid var(--green); border-radius: 16px; padding: 20px 22px; } .key-box:has(.key-value:not(.masked)) { border-color: var(--red); }
     .key-state { color: var(--text); font-weight: 650; } .key-value { font: 15px/1.6 var(--mono); color: var(--text); margin-top: 8px; word-break: break-all; user-select: all; } .key-value.masked { color: var(--muted); user-select: none; }
     dl { margin-top: 40px; display: grid; grid-template-columns: 160px minmax(0, 1fr); } dt, dd { padding: 11px 0; border-top: 1px solid var(--line); } dt { color: var(--muted); } dd { color: var(--text); overflow-wrap: anywhere; }
-    #vaultView h2 { font-size: 28px; margin: 48px 0 12px; } #vaultView ol { margin-left: 22px; } #vaultView li { padding: 4px 0; }
+    #vaultView h2 { font-size: 28px; margin: 48px 0 12px; } #vaultView ol { margin-left: 0; } #vaultView li { padding: 4px 0; }
     @media (max-width: 600px) { dl { grid-template-columns: 110px minmax(0, 1fr); } }
   </style>
 </head>
@@ -21,7 +21,7 @@
   <a class="skip" href="/#main">Skip to content</a>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -32,8 +32,9 @@
       </nav>
     </header>
 
-    <main id="main" class="page-head">
+    <main id="main" class="keypage">
       <div id="vaultView">
+        <div class="bench vault">
         <h1 id="headline">Your GhostKey license key</h1>
         <p class="lead">It stays hidden until you ask for it, so you can open this page and copy the key even while you share your screen.</p>
         <div class="key-box">
@@ -45,34 +46,36 @@
           <button class="btn quiet" id="toggleBtn" type="button">Reveal Key</button>
           <button class="btn quiet" id="downloadBtn" type="button">Save .txt</button>
         </div>
+        </div>
 
-        <h2>Activate it</h2>
+        <div class="after-key"><div><h2>Activate it</h2>
         <ol>
           <li>Open GhostKey, then Settings, then Team &amp; License.</li>
           <li>Paste the key and click Activate. This works offline.</li>
           <li>Open Settings, find Your editors, and click Connect next to yours.</li>
-        </ol>
+        </ol></div>
 
-        <dl>
+        <div><h2>Your license</h2><dl>
           <dt>Plan</dt><dd id="metaPlan">GhostKey Pro</dd>
           <dt>Licensed to</dt><dd id="metaEmail">-</dd>
           <dt>Order</dt><dd id="metaOrder">-</dd>
           <dt>Issued</dt><dd id="metaIssued">-</dd>
-        </dl>
+        </dl></div></div>
         <p class="note" style="margin-top:24px">Your key was in the part of the link after the # sign. Browsers do not send that part to a server, and this page has already removed it from the address bar. This page does not count visits.</p>
       </div>
 
-      <div id="emptyView">
+      <div id="emptyView" class="close scene ghosted big">
+        <img class="ghost" src="/assets/ghost.webp" alt="" width="628" height="783" />
         <h1>Open this page from your email.</h1>
         <p class="lead">Your key is inside the button in the message from <strong>keys@apmlabs.dev</strong>. The page forgets the key when you close the tab, so it is empty without that link.</p>
-        <p style="margin-top:16px">No message? Look in Spam, or write to <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a> with your order email and we send a new link.</p>
+        <p>No message? Look in Spam, or write to <a href="mailto:support@apmlabs.dev">support@apmlabs.dev</a> with your order email and we send a new link.</p>
         <div class="row"><a class="btn" href="/">Go to GhostKey</a></div>
       </div>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>
@@ -106,7 +109,7 @@
 
       if (!rawKey) {
         vaultView.style.display = 'none';
-        emptyView.style.display = 'block';
+        emptyView.style.display = 'grid';
         return;
       }
 

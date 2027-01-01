@@ -73,17 +73,14 @@
   </script>
   <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
-  <style>
-    .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; } .twin .env { font-size: 13px; } .twin figcaption { margin-top: 8px; font-size: 16px; color: var(--muted); }
-    @media (max-width: 860px) { .twin { grid-template-columns: minmax(0, 1fr); } }
-  </style>
+  <style>.look.twin { gap:20px; } .twin .env { font-size:13px; }</style>
 </head>
 <body data-paper class="gk">
   <a class="skip" href="#main">Skip to content</a>
   <script src="/assets/offer.js" data-bar></script>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -94,14 +91,16 @@
       </nav>
     </header>
 
-    <main id="main" class="prose">
-      <h1>How to hide .env files and API keys while screen sharing in VS Code</h1>
-      <p class="lead" style="margin:0 0 16px">Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.</p>
+    <main id="main" class="guide">
+      <header class="intro scene">
+        <div><h1>How to hide .env files and API keys while screen sharing in VS Code</h1><p class="lead">Before you share, close every tab that holds a secret, share only the window you need, and demo from a project that contains placeholder values. No VS Code setting can promise that a key on your disk will never appear on screen. If one was already shown, rotate it.</p></div>
+        <div class="look twin"><figure><div class="win"><div class="env" translate="no"><div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="key" translate="no">sk_live_51NxYzQ9a…</s></span></div><div data-n="2"><span><i>PORT</i>=4000</span></div></div></div><figcaption>What the call sees when the tab is open</figcaption></figure>
+        <figure><div class="win"><div class="env" translate="no"><div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask" translate="no">{{STRIPE_KEY_1}}</s></span></div><div data-n="2"><span><i>PORT</i>=4000</span></div></div></div><figcaption>What it sees when the value is covered</figcaption></figure></div>
+      </header>
+      <div class="prose">
+      
+      
 
-      <div class="twin">
-        <figure><div class="win"><div class="env"><div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="key">sk_live_51NxYzQ9a…</s></span></div><div data-n="2"><span><i>PORT</i>=4000</span></div></div></div><figcaption>What the call sees when the tab is open</figcaption></figure>
-        <figure><div class="win"><div class="env"><div data-n="1"><span><i>STRIPE_SECRET_KEY</i>=<s class="mask">{{STRIPE_KEY_1}}</s></span></div><div data-n="2"><span><i>PORT</i>=4000</span></div></div></div><figcaption>What it sees when the value is covered</figcaption></figure>
-      </div>
 
       <nav class="toc" aria-label="On this page">
         <b>On this page</b>
@@ -114,19 +113,19 @@
 
       <h3>1. Share one window, not the whole screen</h3>
       <p>Zoom, Google Meet, Teams and OBS can usually capture a single application window. This keeps your password manager, chat apps and second monitor out of the picture.</p>
-      <p class="limit">Limit: everything inside the shared window is still visible, including an open <code>.env</code> tab, the integrated terminal and search results.</p>
+      <p class="limit">Limit: everything inside the shared window is still visible, including an open <code translate="no">.env</code> tab, the integrated terminal and search results.</p>
 
       <h3>2. Close or move the .env file</h3>
-      <p>Close all editors before the call (<code>Ctrl+K Ctrl+W</code> on Windows and Linux, <code>&#8984;K &#8984;W</code> on macOS). VS Code normally reopens in the state you left it, so check what is on screen before you press share, not after.</p>
-      <p>You can also hide the file from the Explorer with the <code>files.exclude</code> setting, for example in your settings file:</p>
-      <pre>"files.exclude": {
+      <p>Close all editors before the call (<code translate="no">Ctrl+K Ctrl+W</code> on Windows and Linux, <code translate="no">&#8984;K &#8984;W</code> on macOS). VS Code normally reopens in the state you left it, so check what is on screen before you press share, not after.</p>
+      <p>You can also hide the file from the Explorer with the <code translate="no">files.exclude</code> setting, for example in your settings file:</p>
+      <pre translate="no">"files.exclude": {
   "**/.env*": true
 }</pre>
       <p class="limit">Limit: this only hides it from the Explorer view. The file stays in the folder, and a tab that is already open stays on screen. Moving the file out of the project is stronger, but your app may then fail to start until you put it back or point it elsewhere.</p>
 
       <h3>3. Use a separate VS Code profile for demos</h3>
-      <p>A <a href="https://code.visualstudio.com/docs/configure/profiles">VS Code profile</a> keeps its own settings, extensions, keyboard shortcuts and UI layout. Create one for demos with a large font and the <code>files.exclude</code> rule above, then open a demo folder with it:</p>
-      <pre>code path/to/demo-project --profile "Demo"</pre>
+      <p>A <a href="https://code.visualstudio.com/docs/configure/profiles">VS Code profile</a> keeps its own settings, extensions, keyboard shortcuts and UI layout. Create one for demos with a large font and the <code translate="no">files.exclude</code> rule above, then open a demo folder with it:</p>
+      <pre translate="no">code path/to/demo-project --profile "Demo"</pre>
       <p class="limit">Limit: a profile changes the editor, not the files. If you open your real project with it, the same secrets are still there. A demo copy of the project with fake values is what actually removes them.</p>
 
       <h3>4. Keep secrets outside the project</h3>
@@ -146,22 +145,25 @@
       </ol>
 
       <h2 id="how-ghostkey-does-it-automatically">How GhostKey does it automatically</h2>
-      <p>GhostKey is a desktop app from APM Labs, who also wrote this page. On Windows it turns On-Air Shield on by itself when OBS, Zoom or Loom is open, and while Microsoft Teams, Discord or a browser call such as Google Meet uses your microphone. If you join without a microphone, you turn it on with one click. Its local IDE companions then cover about 30 kinds of secrets in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio and Neovim, without changing a byte of the file on disk. The VS Code add-on is also on the <a href="https://marketplace.visualstudio.com/items?itemName=apmlabs.ghostkey">VS Code Marketplace</a>; it needs the desktop app. GhostKey runs offline and needs no account. Examples are keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code>password</code> or <code>token</code>. Emails, card numbers, and passwords that are short or have no digit stay visible. Private key blocks also stay visible in Visual Studio. Use the manual steps above for those.</p>
+      <p>GhostKey is a desktop app from APM Labs, who also wrote this page. On Windows it turns On-Air Shield on by itself when OBS, Zoom or Loom is open, and while Microsoft Teams, Discord or a browser call such as Google Meet uses your microphone. If you join without a microphone, you turn it on with one click. Its local IDE companions then cover about 30 kinds of secrets in VS Code, Cursor, Windsurf, JetBrains IDEs, Visual Studio and Neovim, without changing a byte of the file on disk. The VS Code add-on is also on the <a href="https://marketplace.visualstudio.com/items?itemName=apmlabs.ghostkey">VS Code Marketplace</a>; it needs the desktop app. GhostKey runs offline and needs no account. Examples are keys from Stripe, OpenAI, Anthropic, Google and AWS, tokens from GitHub, Slack and npm, database addresses with a password, and values with names like <code translate="no">password</code> or <code translate="no">token</code>. Emails, card numbers, and passwords that are short or have no digit stay visible. Private key blocks also stay visible in Visual Studio. Use the manual steps above for those.</p>
       <p>On Windows, version 0.4 also has an experimental safe screen: a window that you share instead of your whole screen, and that shows your screen after GhostKey has checked the text in the windows on it. It is off at first and <a href="/#safe-screen">has limits</a>.</p>
 
       <h3>Its limits</h3>
       <ul>
-        <li>The editor shield is part of the 14-day trial and Personal Pro (one payment). It is not part of the free tier, which keeps local clipboard secret detection and, on Windows, manual redacted paste, the cover over windows with names like <code>.env</code>, and hiding the GhostKey window.</li>
+        <li>The editor shield is part of the 14-day trial and Personal Pro (one payment). It is not part of the free tier, which keeps local clipboard secret detection and, on Windows, manual redacted paste, the cover over windows with names like <code translate="no">.env</code>, and hiding the GhostKey window.</li>
         <li>macOS and Linux are early builds. On macOS, clipboard masking and the editor shield work, but global hotkeys, covering other windows and hiding the GhostKey window are Windows only for now, and only Zoom, OBS, Loom, ScreenFlow and CleanShot X are detected automatically.</li>
         <li>Masking changes what you see, not where the key is stored. It is not a secret manager and does not undo a leak.</li>
         <li>No detector should be trusted blind. Open your own files with the shield on and check them before a live call.</li>
       </ul>
-      <p class="row"><a class="btn" href="/">Get GhostKey</a> <a class="btn quiet" href="https://apmlabs.dev/tools/env-example/">Generate .env.example</a> <a class="btn quiet" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></p>
+      
+    
+      </div>
+      <section class="close scene ghosted"><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><h2>Share your screen, not your keys</h2><p class="lead">GhostKey turns the keys in your editor into names while you are on a call. Free for 14 days, without a card or an account.</p><div class="row"><a class="btn" href="/">Get GhostKey</a><a class="btn quiet" href="https://apmlabs.dev/tools/env-example/">Generate .env.example</a><a class="btn quiet" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></div></section>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>

@@ -77,7 +77,7 @@
   <script src="/assets/offer.js" data-bar></script>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -88,9 +88,24 @@
       </nav>
     </header>
 
-    <main id="main" class="prose">
-      <h1>You leaked an API key. Do this now.</h1>
-      <p class="lead" style="margin:0 0 16px">Turn the key off at the service that made it. Do that first, before you delete the commit, the message or the video. A key that no longer works cannot hurt you, wherever the copies are.</p>
+    <main id="main" class="guide">
+      <header class="intro scene">
+        <div><h1>You leaked an API key. Do this now.</h1><p class="lead">Turn the key off at the service that made it. Do that first, before you delete the commit, the message or the video. A key that no longer works cannot hurt you, wherever the copies are.</p></div>
+        <div class="look" aria-hidden="true"><div><small>The key</small><span class="swap"><s class="key" aria-hidden="true">Still works</s><s class="mask ok">Revoked</s></span></div><div><small>The new key</small><span class="swap"><s class="key" aria-hidden="true">Not made</s><s class="mask ok">In your app</s></span></div><div><small>Usage and logs</small><span class="swap"><s class="key" aria-hidden="true">Not checked</s><s class="mask ok">Checked</s></span></div><div><small>The copies</small><span class="swap"><s class="key" aria-hidden="true">Still there</s><s class="mask ok">Deleted</s></span></div></div>
+      </header>
+      <div class="prose">
+      
+      
+
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#now">The first 10 minutes</a>
+        <a href="#where">Where to turn it off</a>
+        <a href="#git">If you pushed it to GitHub</a>
+        <a href="#call">If you showed it on a call</a>
+        <a href="#chat">If you pasted it in a chat</a>
+        <a href="#test">Does a test key matter?</a>
+      </nav>
 
       <h2 id="now">The first 10 minutes</h2>
       <ol>
@@ -119,7 +134,7 @@
       <h2 id="git">If you pushed it to GitHub</h2>
       <p>A new commit that removes the key is not enough, because the old commit still has it. Making the repository private does not help either: someone may already have a copy.</p>
       <p>So revoke the key. After that, you generally do not need to rewrite the history, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">says GitHub</a>. Rewriting is for things that you cannot revoke, such as personal data.</p>
-      <p>To stop the next one, turn on <a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection">push protection</a> and commit a sanitized <a href="https://apmlabs.dev/tools/env-example/"><code>.env.example</code> template</a> instead of real environment files.</p>
+      <p>To stop the next one, turn on <a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection">push protection</a> and commit a sanitized <a href="https://apmlabs.dev/tools/env-example/"><code translate="no">.env.example</code> template</a> instead of real environment files.</p>
 
       <h2 id="call">If you showed it on a call or in a video</h2>
       <p>One clear frame is enough to read it, and calls are often recorded. Treat it like a public leak: revoke first, then cut or blur that part. Here is <a href="/hide-env-while-screen-sharing">how to hide .env files before you share your screen</a>.</p>
@@ -130,14 +145,15 @@
       <h2 id="test">Does a test key matter?</h2>
       <p>Less, but replace it too. It takes a minute, and test accounts sometimes hold real names and emails.</p>
 
-      <h2 id="ghostkey">Stop the next one on your screen</h2>
-      <p>GhostKey is a desktop app from APM Labs, who also wrote this page. While you share your screen, it covers about 30 kinds of secrets in your code editor. It also masks the ones that you paste into Slack or an AI chat. It does not scan repositories and cannot undo a leak. It is free for 14 days, without a card or an account. Then buy it once, or keep a smaller free version.</p>
-      <p class="row"><a class="btn" href="/">Try GhostKey free</a> <a class="btn quiet" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></p>
+      
+    
+      </div>
+      <section class="close scene ghosted"><img src="/assets/ghost.webp" alt="" width="628" height="783" loading="lazy" /><h2>Stop the next one on your screen</h2><p class="lead">GhostKey is our desktop app. While you share your screen, it covers about 30 kinds of secrets in your code editor. It also masks the ones you paste into Slack or an AI chat. It does not scan repositories and cannot undo a leak. Free for 14 days, without a card or an account. Then buy it once, or keep a smaller free version.</p><div class="row"><a class="btn" href="/">Try GhostKey free</a><a class="btn quiet" href="https://play.apmlabs.dev/play">Play Spot the Leak</a></div></section>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>

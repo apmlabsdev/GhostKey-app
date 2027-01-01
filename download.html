@@ -16,7 +16,7 @@
   <script src="/assets/offer.js" data-bar></script>
   <div class="wrap">
     <header class="top">
-      <div class="id"><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
+      <div class="id"><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><a class="by" href="https://apmlabs.dev/">by APM Labs</a></div>
       <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
       <nav id="nav" popover aria-label="Main">
         <a href="/#how">How it works</a>
@@ -27,24 +27,24 @@
       </nav>
     </header>
 
-    <main id="main" class="page-head">
-      <h1>Your download is starting.</h1>
-      <p class="lead">GhostKey for Windows, in one small zip file. Nothing happened? <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download it here</a>.</p>
-      <p class="note mid">Pro is on for 14 days from the first start. No card, no account.</p>
+    <main id="main" class="after">
+      <header class="intro scene">
+        <div><h1>Your download is starting.</h1><p class="lead">GhostKey for Windows, in one small zip file. Nothing happened? <a href="https://github.com/apmlabsdev/GhostKey-app/releases/latest/download/ghostkey-windows-x64.zip">Download it here</a>.</p>
+      <p class="note mid">Pro is on for 14 days from the first start. No card, no account.</p></div>
+        <img class="ghost" src="/assets/ghost.webp" alt="" width="628" height="783" />
+      </header>
       <ol class="steps">
         <li><h3>Unzip and open</h3><p>Unzip the file from your Downloads folder and open <b>ghostkey.exe</b>. There is no installer.</p><p>If Windows warns you: the file is not signed yet. <a href="/#windows-warning">Check it first</a>.</p></li>
         <li><h3>Connect your editor</h3><p>In Settings, find Your editors and click Connect next to yours, then restart the editor.</p></li>
-        <li><h3>Go On Air</h3><p>Paste this made-up key in a file named <code>.env</code>, then click <b>Go On Air</b> on the Vault page. You should see a name instead of the key.</p><p><code id="try-key">STRIPE_SECRET_KEY=sk_live&#95;51NxYzQ9aBcDeFgH9K2a</code></p><p><button class="btn quiet small" type="button" data-copy="try-key">Copy</button></p></li>
+        <li><h3 translate="no">Go On Air</h3><p>Paste this made-up key in a file named <code translate="no">.env</code>, then click <b translate="no">Go On Air</b> on the Vault page. You should see a name instead of the key.</p><p><code id="try-key" translate="no">STRIPE_SECRET_KEY=sk_live&#95;51NxYzQ9aBcDeFgH9K2a</code></p><p><button class="btn quiet small" type="button" data-copy="try-key">Copy</button></p></li>
       </ol>
       <p class="note mid">On macOS or Linux? <a href="/#install">See how to install the early builds</a>.</p>
-      <h2 style="margin-top:56px">Like it? Keep Pro with one payment.</h2>
-      <div class="row"><a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span translate="no">$15</span></a><a href="/#pricing">Compare plans</a></div>
-      <p class="note">Pro is free for 14 days. Pay once to keep Pro for v1.x.</p>
+      <section class="buy scene"><div><h2>Like it? Keep Pro with one payment.</h2><p class="note">Pro is free for 14 days. Pay once to keep Pro for v1.x.</p></div><div><div class="row"><a class="btn quiet checkout" href="https://buy.polar.sh/polar_cl_6JGJ2KTvgk2IgoyeAJQlRMghtuGp7olkUE1DJ1D8dfM" target="_blank" rel="noopener" aria-label="Buy Personal Pro $15, once, at Polar (opens in a new tab)">Buy Personal Pro <span translate="no">$15</span></a><a href="/#pricing">Compare plans</a></div></div></section>
     </main>
 
     <footer class="foot cols">
-      <div><a class="brand" href="/"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/">APM Labs</a></p></div>
-      <nav aria-label="GhostKey"><b>GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
+      <div><a class="brand" href="/" translate="no"><img src="/assets/ghostkey-icon.png" alt="" width="34" height="34" />GhostKey</a><p>&copy; 2026 <a href="https://apmlabs.dev/" translate="no">APM Labs</a></p></div>
+      <nav aria-label="GhostKey"><b translate="no">GhostKey</b><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="https://github.com/apmlabsdev/GhostKey-app/releases">Releases and checksums</a><a href="https://apmlabs.dev/changelog/">Changelog</a></nav>
       <nav aria-label="Free tools"><b>Free tools</b><a href="/mask">Mask keys</a><a href="/har-cleaner">Clean a HAR file</a><a href="/api-key-formats">API key formats</a><a href="https://apmlabs.dev/">All APM Labs tools</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="https://apmlabs.dev/contact/">Feedback</a><a href="https://legal.apmlabs.dev/ghostkey/privacy.html">Privacy</a><a href="https://legal.apmlabs.dev/ghostkey/terms.html">Terms</a></nav>
     </footer>
