@@ -915,3 +915,5 @@ main > .close.scene { margin-top:clamp(72px,8vw,120px); } .close p { max-width:3
 #emptyView.close p { margin-top:16px; } .keypage #emptyView a:not(.btn) { color:#fff; }
 .buy .note { color:#fff; }
 @media (max-width:960px) { .gk .intro { --ghost-orange:radial-gradient(150% 46% at 88% 0,#e0561a,#a8346a 46%,#4a1a6a 78%,#241047); } .gk .intro:has(.look) { --ghost-orange:radial-gradient(150% 50% at 80% 106%,#ff9a4d,#f9621c 24%,#8f2668 58%,#3a1766 84%,#241047); } .after-key { grid-template-columns:minmax(0,1fr); } }
+/* Google Translate drops the space next to protected words. This gives it back, only on a translated page. */
+html:is(.translated-ltr, .translated-rtl) :is(a, b, h1, h2, h3, li, p, span, strong, summary) span[translate="no"]:not(.price *) { margin-inline:.22em; }
