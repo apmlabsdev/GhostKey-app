@@ -1,5 +1,6 @@
 // The GhostKey offer. The same file lives in apm-labs-site and GhostKey-app: change both.
 // The pages say $15. Until END this script shows the lower price and adds the discount code to the checkout link.
+// Every price carries translate="no": automatic translation turns $15 into 15 lei or 15 EUR.
 // Polar holds the real rule: the discount CODE must exist there, for Personal Pro only, and end at the same moment.
 (() => {
   const END = Date.parse('2027-01-07T23:59:59Z'), CODE = 'NEWYEAR50';
@@ -12,8 +13,8 @@
     const s = Math.max(0, Math.floor(left() / 1000)), two = (n) => String(n).padStart(2, '0');
     return `${Math.floor(s / 86400)}d ${two(Math.floor(s / 3600) % 24)}h ${two(Math.floor(s / 60) % 60)}m ${two(s % 60)}s`;
   };
-  const ends = `<span class="sr">Ends ${UNTIL}.</span><span aria-hidden="true">Ends in <span class="clock">${clock()}</span></span>`;
-  const PRICE = '<s><span class="sr">Regular price </span>$15</s> <span class="sr">Now </span>$7.50 <span class="cut">50% off</span>';
+  const ends = `<span class="sr">Ends ${UNTIL}.</span><span aria-hidden="true">Ends in <span class="clock" translate="no">${clock()}</span></span>`;
+  const PRICE = '<s><span class="sr">Regular price </span><span translate="no">$15</span></s> <span class="sr">Now </span><span translate="no">$7.50</span> <span class="cut">50% off</span>';
   const undo = [];
   const change = (el, html) => { const old = el.innerHTML; el.innerHTML = html; undo.push(() => { el.innerHTML = old; }); };
   const add = (el, where, html) => {
@@ -24,7 +25,7 @@
   if (bar) {
     const strip = document.createElement('aside');
     strip.className = 'offer'; strip.setAttribute('aria-label', 'Offer');
-    strip.innerHTML = `<span><b class="cut">50% off</b> <b><span class="name">GhostKey Pro: </span><s>$15</s> $7.50</b></span><span>${ends}</span><a href="/#pricing">See the offer</a>`;
+    strip.innerHTML = `<span><b class="cut">50% off</b> <b><span class="name">GhostKey Pro: </span><span translate="no"><s>$15</s> $7.50</span></b></span><span>${ends}</span><a href="/#pricing">See the offer</a>`;
     document.currentScript.after(strip);
     undo.push(() => strip.remove());
   }
